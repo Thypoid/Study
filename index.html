@@ -95,6 +95,7 @@ input:focus,select:focus{border-color:#b77d49;box-shadow:0 0 0 3px rgba(183,125,
 </section>
 <section class="panel hidden" id="editor">
  <div class="toolbar"><b>Pengaturan Stase</b><button class="ghost" id="closeEditor">Tutup</button></div>
+ <div class="manage-tools"><h3>Cadangkan semua materi</h3><p class="count">Simpan seluruh stase, link YouTube, progres, dan file dari browser ini ke satu berkas backup.</p><button class="primary" id="exportBackup" type="button">⬇ Cadangkan semua materi</button><div id="backupStatus" class="count" style="margin-top:8px" aria-live="polite"></div></div>
  <div class="manage-tools">
   <h3>1. Tambah dan hapus stase</h3>
   <label for="subjectSelect">Pilih stase</label><select id="subjectSelect"></select>
@@ -151,6 +152,18 @@ const $=id=>document.getElementById(id);
 const fileDB=new Promise((resolve,reject)=>{const req=indexedDB.open("ajo_study_files",1);req.onupgradeneeded=()=>req.result.createObjectStore("files");req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});
 async function storeBlob(id,blob){const db=await fileDB;return new Promise((resolve,reject)=>{const tx=db.transaction("files","readwrite");tx.objectStore("files").put(blob,id);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);});}
 async function readBlob(id){const db=await fileDB;return new Promise((resolve,reject)=>{const req=db.transaction("files").objectStore("files").get(id);req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});}
+async function exportAllBackup(){
+ const status=$("backupStatus");status.textContent="Menyiapkan backup... jangan tutup halaman.";
+ try{
+  const db=await fileDB;
+  const all=await new Promise((resolve,reject)=>{const tx=db.transaction("files","readonly"),req=tx.objectStore("files").getAll(),keys=tx.objectStore("files").getAllKeys();tx.oncomplete=()=>resolve({blobs:req.result,keys:keys.result});tx.onerror=()=>reject(tx.error);});
+  const files=[];
+  for(let i=0;i<all.blobs.length;i++){const blob=all.blobs[i],key=String(all.keys[i]);const base64=await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(String(r.result).split(",")[1]||"");r.onerror=()=>reject(r.error);r.readAsDataURL(blob);});files.push({id:key,name:blob.name||key,type:blob.type||"application/octet-stream",lastModified:blob.lastModified||Date.now(),base64});}
+  const backup={format:"AJO_STUDY_TRACKER_BACKUP",version:1,createdAt:new Date().toISOString(),names, data, files, localStorage:{[KEY]:localStorage.getItem(KEY),[ORDER_KEY]:localStorage.getItem(ORDER_KEY)}};
+  const blob=new Blob([JSON.stringify(backup)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="AJO-Study-Tracker-Backup-"+new Date().toISOString().slice(0,10)+".json";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);status.textContent=`Backup selesai: ${names.length} stase, ${files.length} file, ${names.reduce((n,k)=>n+(data[k]?.youtube?.length||0),0)} link YouTube.`;
+ }catch(err){console.error(err);status.textContent="Backup gagal: "+(err.message||err);}
+}
+
 async function removeBlob(id){const db=await fileDB;return new Promise((resolve,reject)=>{const tx=db.transaction("files","readwrite");tx.objectStore("files").delete(id);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);});}
 let fileUrls={};
 function save(){localStorage.setItem(KEY,JSON.stringify(data));localStorage.setItem(ORDER_KEY,JSON.stringify(names));render();}
@@ -226,6 +239,7 @@ $("cancelGate").onclick=closeAdminGate;
 $("adminGate").addEventListener("click",e=>{if(e.target.id==="adminGate")closeAdminGate();});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeAdminGate();});
 $("closeEditor").onclick=()=>$("editor").classList.add("hidden");
+$("exportBackup").onclick=exportAllBackup;
 $("subjectSelect").onchange=()=>{active=$("subjectSelect").value;renderManage();render();};
 $("saveSubjectName").onclick=()=>{let old=$("subjectSelect").value,nn=$("renameSubject").value.trim();if(!nn){alert("Nama stase tidak boleh kosong.");return;}if(nn!==old&&names.includes(nn)){alert("Nama stase tersebut sudah ada.");return;}let idx=names.indexOf(old);names[idx]=nn;data[nn]=data[old];delete data[old];if(active===old)active=nn;save();$("subjectSelect").value=nn;renderManage();};
 $("addSubject").onclick=()=>{let n=$("newSubject").value.trim();if(!n){alert("Masukkan nama stase.");return;}if(names.includes(n)){alert("Stase sudah ada.");return;}names.push(n);data[n]={done:false,files:[],youtube:[]};$("newSubject").value="";save();$("subjectSelect").value=n;renderManage();};
