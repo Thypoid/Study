@@ -167,19 +167,71 @@
     ]
   },
   "THT": {
-    "files": [],
-    "youtube": []
+    "files": [
+      {
+        "title": "THT",
+        "url": "https://drive.google.com/drive/folders/1_HzhA-2xHUPSKIseTjD3kTrpMPkMmVl0?hl=id-ID"
+      }
+    ],
+    "youtube": [
+      {
+        "title": "Part 1",
+        "url": "https://youtu.be/pSeWfqRxfxw?si=ju3Q_oFVfFmBIxA7"
+      },
+       {
+        "title": "Part 2",
+        "url": "https://youtu.be/Yt6myMB9z3w?si=tiRGAMJV3oUPVSNM"
+      }
+    ]
   },
   "Kulit": {
-    "files": [],
-    "youtube": []
+    "files": [
+       {
+        "title": "Kulit",
+        "url": "https://drive.google.com/drive/folders/1vwbegtsm3QgTR92hAjqjdIqoyU8QDfz8?hl=id-ID"
+      }
+    ],
+    "youtube": [
+            {
+        "title": "Part 1",
+        "url": "https://youtu.be/bXGpvuBtIaY?si=6OqhLV6-5o4iCUo1"
+      },
+         {
+        "title": "Part 2",
+        "url": "https://youtu.be/HfbUysxo4Pk?si=ISgHF5Ohd0XB-kLx"
+      }
+    ]
   },
   "Forensik": {
-    "files": [],
-    "youtube": []
+    "files": [
+        {
+        "title": "Forensik",
+        "url": "https://drive.google.com/drive/folders/1H5fd3hxFRiIm4FzTxiDD8lZHwDO0PQAa?hl=id-ID"
+      }
+    ],
+    "youtube": [
+       {
+        "title": "Forensik",
+        "url": "https://youtu.be/pffNy85ELgc?si=EyLd06QF1R-CvFh2"
+      }
+    ]
   },
   "IKM": {
-    "files": [],
-    "youtube": []
+    "files": [
+       {
+        "title": "IKM",
+        "url": "https://drive.google.com/drive/folders/13yfNyMCoIs73_5sc74I7rMxulDn32_KA?hl=id-ID"
+      }
+    ],
+    "youtube": [
+      {
+        "title": "Part 1",
+        "url": "https://youtu.be/g4pl4MISgho?si=2-YZWQ5DERjhynB9"
+      },
+      {
+        "title": "Part 2",
+        "url": "https://youtu.be/xIy5YJh7nns?si=rvW8ejuaFwJHNPvx"
+      }
+    ]
   }
 }
