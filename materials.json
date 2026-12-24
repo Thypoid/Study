@@ -26,6 +26,28 @@
     "files": [],
     "youtube": []
   },
+  "Bedah": {
+    "files": [
+      {
+        "title": "Bedah",
+        "url": "https://drive.google.com/drive/folders/1nOpwGHJSads9oBdSk3PrlT-dwN1F7BMb?hl=id-ID"
+      }
+    ],
+    "youtube": [
+      {
+        "title": "Part 1",
+        "url": "https://youtu.be/FTaeh8w4mMc?si=mdp0mKkerGINbuK5"
+      },
+      {
+        "title": "Part 2",
+        "url": "https://youtu.be/OqEK13XFe-Q?si=GtQDr3pEaazkTLQP"
+      },
+      {
+        "title": "Muskulo",
+        "url": "https://youtu.be/EaD2xuzzrII?si=FBOOpmiWoEWkxvKs"
+      }  
+    ]
+  },
   "Obgyn": {
     "files": [],
     "youtube": []
