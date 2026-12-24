@@ -104,11 +104,11 @@
     "youtube": [
        {
         "title": "Part 1",
-        "url": "https://youtu.be/gFEk1_FNFFw?si=-QMGgyzUk5pnnfJ_"
+        "url": "https://youtu.be/9GPoteBmdcY?si=R4VEAF6ToM2gtEee"
       },
       {
         "title": "Part 2",
-        "url": "https://youtu.be/QyxshLS79Pc?si=iwIJm5x-axuSgByP"
+        "url": "https://youtu.be/pXEeZOalcfo?si=koy7aBJ_610SzlUM"
       }
     ]
   },
@@ -122,17 +122,31 @@
     "youtube": [
       {
         "title": "Part 1",
-        "url": "https://youtu.be/CzljNXlktE0?si=kpfk1-DjcD43P9Cu"
+        "url": "https://youtu.be/fxlKGuZQR9A?si=HbAFh2EQGJFsD4v_"
       },
       {
         "title": "Part 2",
-        "url": "https://youtu.be/CzljNXlktE0?si=7ef3v3PipXuSinTd
+        "url": "https://youtu.be/pXEeZOalcfo?si=koy7aBJ_610SzlUM"
       }
     ]
   },
   "Jiwa": {
-    "files": [],
-    "youtube": []
+    "files": [
+      {
+        "title": "Psikiatri",
+        "url": "https://drive.google.com/drive/folders/18UqtRB8BEGhoQyqGmNtuyITFG-2o5XWq?hl=id-ID"
+      }
+    ],
+    "youtube": [
+       {
+        "title": "Part 1",
+        "url": "https://youtu.be/440B8PvmM2Q?si=QpD6AZ-g_w2Mxz1m"
+      },
+      {
+        "title": "Part 2",
+        "url": "https://youtu.be/-5ZOHWeDWyo?si=6lf0DcgjP13IDXsW "
+      }
+    ]
   },
   "Mata": {
     "files": [],
