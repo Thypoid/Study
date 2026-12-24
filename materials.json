@@ -1,18 +1,24 @@
 {
-  "Interna": [
-    {
-      "title": "TES MATERI BERSAMA",
-      "url": "https://drive.google.com/drive/folders/1lNXunm_Erm5_L_KdrfMjBexrbId7_CGy?usp=sharing"
-    }
-  ],
-  "Anak": [],
-  "Bedah": [],
-  "Obgyn": [],
-  "Neurologi": [],
-  "Jiwa": [],
-  "Mata": [],
-  "THT": [],
-  "Kulit": [],
-  "Forensik": [],
-  "IKM": []
+  "Anak": {
+    "videos": [
+      {
+        "title": "Video Pembelajaran Part 1",
+        "url": "https://youtu.be/d1s2ObnuZsU?si=WrX4dtAT10G04NGS"
+      },
+      {
+        "title": "Video Pembelajaran Part 2",
+        "url": "https://youtu.be/D2P2yWWBIc0?si=9xX3gstDmqM25aXS"
+      }
+    ],
+    "materials": [
+      {
+        "title": "Coretan 1",
+        "url": "https://drive.google.com/drive/folders/1lNXunm_Erm5_L_KdrfMjBexrbId7_CGy?hl=id-ID"
+      },
+      {
+        "title": "Coretan 2",
+        "url": "https://drive.google.com/drive/folders/1lNXunm_Erm5_L_KdrfMjBexrbId7_CGy?hl=id-ID"
+      }
+    ]
+  }
 }
