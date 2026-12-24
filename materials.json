@@ -1,8 +1,54 @@
 
 {
   "Interna": {
-    "files": [],
-    "youtube": []
+    "files": [
+      {
+        "title": "Interna",
+        "url": "https://drive.google.com/drive/folders/1evcXgMt1Itp75nzwwNRHPGYjIeSZIPmk?hl=id-ID"
+      }
+    ],
+    "youtube": [
+       {
+        "title": "Pulmo",
+        "url": "https://youtu.be/9tPp1clHngE?si=2JFibDfMLu1hCIxf"
+      },
+      {
+        "title": "Nefro",
+        "url": "https://youtu.be/iejNLpJvLpY?si=NP2S2vt_uzhqdDZ2"
+      },
+      {
+      "title": "Endo",
+        "url": "https://youtu.be/na04_GLrlb4?si=PcNKOsPYw2KPaueI"
+      },
+       {
+      "title": "GEH",
+        "url": "https://youtu.be/TFs1RS0jzRw?si=hP1mtbZNs8H5ntoq"
+      },
+       {
+      "title": "Nefro",
+        "url": "https://youtu.be/5Ik8xtMtXbg?si=pA2g3hA5thfT2K_d"
+      },
+       {
+      "title": "Infeksi",
+        "url": "https://youtu.be/0DBPm05co4w?si=OMv4437IVhe4ZsGG"
+      },
+        {
+      "title": "Hema 1",
+        "url": "https://youtu.be/0EYFppGLKPg?si=lByCt_QbQkxSoc4G"
+      },
+       {
+      "title": "Hema 2",
+        "url": "https://youtu.be/X4M2GnpvBVU?si=62U6YuqlwPCkkr9z"
+      },
+        {
+      "title": "Kardio 1",
+        "url": "https://youtu.be/X4M2GnpvBVU?si=62U6YuqlwPCkkr9z"
+      },
+        {
+      "title": "Kardio 2",
+        "url": "https://youtu.be/8yfuvvdIUKs?si=vylty6wjeLPxukEZ"
+      }
+    ]
   },
   "Anak": {
     "files": [
