@@ -75,14 +75,14 @@ input:focus,select:focus{border-color:#b77d49;box-shadow:0 0 0 3px rgba(183,125,
 </head>
 <body>
 <header>
-  <div class="hero-inner">
-    <div class="eyebrow">AJO</div>
-    <h1>Study Tracker</h1>
-    <div class="verse">
-      <strong>QS. An-Najm: 39–41</strong>
-      <p>“Dan bahwa manusia hanya memperoleh apa yang telah diusahakannya. Dan sesungguhnya usahanya itu kelak akan diperlihatkan (kepadanya). Kemudian akan diberi balasan kepadanya dengan balasan yang paling sempurna.”</p>
-    </div>
-  </div>
+ <div class="hero-inner">
+ <div class="eyebrow">AJO</div>
+ <h1>Study Tracker</h1>
+ <div class="verse">
+ <strong>QS. An-Najm: 39–41</strong>
+ <p>“Dan bahwa manusia hanya memperoleh apa yang telah diusahakannya. Dan sesungguhnya usahanya itu kelak akan diperlihatkan (kepadanya). Kemudian akan diberi balasan kepadanya dengan balasan yang paling sempurna.”</p>
+ </div>
+ </div>
 </header>
 <main>
 <section class="panel">
@@ -96,42 +96,40 @@ input:focus,select:focus{border-color:#b77d49;box-shadow:0 0 0 3px rgba(183,125,
 <section class="panel hidden" id="editor">
  <div class="toolbar"><b>Pengaturan Stase</b><button class="ghost" id="closeEditor">Tutup</button></div>
  <div class="manage-tools">
-  <h3>1. Tambah dan hapus stase</h3>
-  <label for="subjectSelect">Pilih stase</label><select id="subjectSelect"></select>
-  <div class="formrow">
-   <div><label for="renameSubject">Ubah nama stase</label><input id="renameSubject" type="text" placeholder="Nama stase"></div>
-   <div><label for="newSubject">Tambah stase baru</label><div class="stase-tools"><input id="newSubject" type="text" placeholder="Nama stase baru"><button class="primary" id="addSubject">＋ Tambah</button></div></div>
-  </div>
-  <div class="manage-actions"><button id="saveSubjectName">Simpan nama</button><button id="moveUp">↑ Naik</button><button id="moveDown">↓ Turun</button><button class="danger" id="deleteSubject">Hapus stase</button></div>
-  <small class="note">Perubahan daftar stase akan langsung tampil pada bagian Stase di atas.</small>
+ <h3>1. Tambah dan hapus stase</h3>
+ <label for="subjectSelect">Pilih stase</label><select id="subjectSelect"></select>
+ <div class="formrow">
+ <div><label for="renameSubject">Ubah nama stase</label><input id="renameSubject" type="text" placeholder="Nama stase"></div>
+ <div><label for="newSubject">Tambah stase baru</label><div class="stase-tools"><input id="newSubject" type="text" placeholder="Nama stase baru"><button class="primary" id="addSubject">＋ Tambah</button></div></div>
+ </div>
+ <div class="manage-actions"><button id="saveSubjectName">Simpan nama</button><button id="moveUp">↑ Naik</button><button id="moveDown">↓ Turun</button><button class="danger" id="deleteSubject">Hapus stase</button></div>
+ <small class="note">Perubahan daftar stase akan langsung tampil pada bagian Stase di atas.</small>
  </div>
  <div class="manage-tools">
-  <h3>2. Masukkan judul dan link YouTube</h3>
-  <label for="ytTitle">Judul video</label><input id="ytTitle" type="text" placeholder="Contoh: Pembahasan UKMPPD – Stroke">
-  <label for="ytUrl">Link YouTube</label><input id="ytUrl" type="url" placeholder="https://www.youtube.com/watch?v=...">
-  <button class="primary" id="addYoutube" style="margin-top:10px">＋ Tambah video</button>
-  <div class="count" style="margin-top:15px">Video untuk stase ini:</div><div id="youtubeManageList"></div>
+ <h3>2. Masukkan judul dan link YouTube</h3>
+ <label for="ytTitle">Judul video</label><input id="ytTitle" type="text" placeholder="Contoh: Pembahasan UKMPPD – Stroke">
+ <label for="ytUrl">Link YouTube</label><input id="ytUrl" type="url" placeholder="https://www.youtube.com/watch?v=...">
+ <button class="primary" id="addYoutube" style="margin-top:10px">＋ Tambah video</button>
+ <div class="count" style="margin-top:15px">Video untuk stase ini:</div><div id="youtubeManageList"></div>
  </div>
  <div class="manage-tools">
-  <h3>3. Masukkan file</h3>
-  <label for="fileUpload">Pilih file dari laptop (PDF, DOCX, PPTX, dan lainnya)</label>
-  <input id="fileUpload" type="file" multiple style="display:block;width:100%;padding:12px;border:1px dashed #b9c9e3;border-radius:11px;background:#fff">
-  <div class="count" style="margin-top:15px">File untuk stase ini:</div><div id="manageList"></div>
-  <small class="note">File disimpan di browser pada perangkat ini. Untuk membukanya di perangkat atau browser lain, file perlu ditambahkan kembali.</small>
+ <h3>3. Materi bersama (Google Drive)</h3>
+ <p>Daftar materi bersama diatur melalui file <b>materials.json</b> di GitHub. Tambahkan judul dan link Google Drive di file tersebut, lalu tekan <b>Commit changes</b>. Materi akan tampil untuk semua pengunjung setelah GitHub Pages memperbarui situs.</p>
+ <small class="note">Pastikan akses file Google Drive diatur menjadi “Siapa saja yang memiliki link — Pelihat”. Materi lama yang pernah diunggah langsung dari perangkat tetap tersimpan lokal dan tidak otomatis dibagikan.</small>
+ <div class="count" style="margin-top:15px">Materi lokal lama (hanya perangkat ini):</div><div id="manageList"></div>
  </div>
- <div class="manage-tools"><h3>Cadangkan semua materi</h3><p class="count">Simpan seluruh stase, link YouTube, progres, dan file dari browser ini ke satu berkas backup.</p><button class="primary" id="exportBackup" type="button">⬇ Cadangkan semua materi</button><div id="backupStatus" class="count" style="margin-top:8px" aria-live="polite"></div></div>
 </section>
 </main>
 
 <div id="adminGate" class="hidden" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
  <div class="gate-card">
-  <h2 id="gateTitle">Akses Admin</h2>
-  <p>Masukkan password untuk membuka pengaturan Study Tracker.</p>
-  <form id="adminGateForm">
-   <input id="adminPassword" type="password" placeholder="Password admin" autocomplete="current-password" required>
-   <div class="gate-error" id="gateError" aria-live="polite"></div>
-   <div class="gate-actions"><button type="button" class="ghost" id="cancelGate">Batal</button><button type="button" class="primary" id="loginAdminBtn">Masuk Kelola</button></div>
-  </form>
+ <h2 id="gateTitle">Akses Admin</h2>
+ <p>Masukkan password untuk membuka pengaturan Study Tracker.</p>
+ <form id="adminGateForm">
+ <input id="adminPassword" type="password" placeholder="Password admin" autocomplete="current-password" required>
+ <div class="gate-error" id="gateError" aria-live="polite"></div>
+ <div class="gate-actions"><button type="button" class="ghost" id="cancelGate">Batal</button><button type="button" class="primary" id="loginAdminBtn">Masuk Kelola</button></div>
+ </form>
  </div>
 </div>
 
@@ -152,59 +150,13 @@ const $=id=>document.getElementById(id);
 const fileDB=new Promise((resolve,reject)=>{const req=indexedDB.open("ajo_study_files",1);req.onupgradeneeded=()=>req.result.createObjectStore("files");req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});
 async function storeBlob(id,blob){const db=await fileDB;return new Promise((resolve,reject)=>{const tx=db.transaction("files","readwrite");tx.objectStore("files").put(blob,id);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);});}
 async function readBlob(id){const db=await fileDB;return new Promise((resolve,reject)=>{const req=db.transaction("files").objectStore("files").get(id);req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});}
-function zipCrc32(bytes){
- let crc=0xffffffff;
- for(let i=0;i<bytes.length;i++){
-  crc^=bytes[i];
-  for(let j=0;j<8;j++) crc=(crc>>>1)^((crc&1)?0xedb88320:0);
- }
- return (crc^0xffffffff)>>>0;
-}
-function zipU16(v){return [v&255,(v>>>8)&255];}
-function zipU32(v){return [v&255,(v>>>8)&255,(v>>>16)&255,(v>>>24)&255];}
-async function makeZip(entries){
- const parts=[],central=[];let offset=0;
- for(const entry of entries){
-  const nameBytes=new TextEncoder().encode(entry.name);
-  const bytes=entry.blob instanceof Blob?new Uint8Array(await entry.blob.arrayBuffer()):new TextEncoder().encode(String(entry.text??''));
-  const crc=zipCrc32(bytes),size=bytes.length;
-  const local=new Uint8Array([...zipU32(0x04034b50),...zipU16(20),...zipU16(0x0800),...zipU16(0),...zipU16(0),...zipU16(0),...zipU32(crc),...zipU32(size),...zipU32(size),...zipU16(nameBytes.length),...zipU16(0)]);
-  parts.push(local,nameBytes,bytes);
-  const cdir=new Uint8Array([...zipU32(0x02014b50),...zipU16(20),...zipU16(20),...zipU16(0x0800),...zipU16(0),...zipU16(0),...zipU16(0),...zipU32(crc),...zipU32(size),...zipU32(size),...zipU16(nameBytes.length),...zipU16(0),...zipU16(0),...zipU16(0),...zipU16(0),...zipU32(0),...zipU32(offset)]);
-  central.push(cdir,nameBytes);
-  offset+=local.length+nameBytes.length+bytes.length;
- }
- const centralSize=central.reduce((n,x)=>n+x.length,0),centralOffset=offset;
- const end=new Uint8Array([...zipU32(0x06054b50),...zipU16(0),...zipU16(0),...zipU16(entries.length),...zipU16(entries.length),...zipU32(centralSize),...zipU32(centralOffset),...zipU16(0)]);
- return new Blob([...parts,...central,end],{type:'application/zip'});
-}
-async function exportAllBackup(){
- const status=$('backupStatus');status.textContent='Menyiapkan backup... jangan tutup halaman.';
- try{
-  const db=await fileDB;
-  const all=await new Promise((resolve,reject)=>{
-   const tx=db.transaction('files','readonly'),store=tx.objectStore('files');
-   const req=store.getAll(),keys=store.getAllKeys();
-   tx.oncomplete=()=>resolve({blobs:req.result,keys:keys.result});tx.onerror=()=>reject(tx.error);
-  });
-  const entries=[];
-  const manifest={format:'AJO_STUDY_TRACKER_BACKUP',version:2,createdAt:new Date().toISOString(),names,data,localStorage:{[KEY]:localStorage.getItem(KEY),[ORDER_KEY]:localStorage.getItem(ORDER_KEY)},files:[]};
-  for(let i=0;i<all.blobs.length;i++){
-   const file=all.blobs[i],id=String(all.keys[i]),filename=(file.name||id).replace(/[\\/:*?"<>|]/g,'_');
-   const path='files/'+String(i+1).padStart(3,'0')+'-'+filename;
-   entries.push({name:path,blob:file});
-   manifest.files.push({id,name:file.name||filename,type:file.type||'application/octet-stream',lastModified:file.lastModified||Date.now(),path});
-  }
-  entries.unshift({name:'backup.json',text:JSON.stringify(manifest)});
-  const archive=await makeZip(entries),url=URL.createObjectURL(archive),a=document.createElement('a');
-  a.href=url;a.download='AJO-Study-Tracker-Backup-'+new Date().toISOString().slice(0,10)+'.zip';
-  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
-  status.textContent=`Backup selesai: ${names.length} stase dan ${all.blobs.length} file berhasil dimasukkan ke ZIP.`;
- }catch(err){console.error(err);status.textContent='Backup gagal: '+(err?.message||String(err));}
-}
-
 async function removeBlob(id){const db=await fileDB;return new Promise((resolve,reject)=>{const tx=db.transaction("files","readwrite");tx.objectStore("files").delete(id);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);});}
 let fileUrls={};
+let sharedMaterials={};
+async function loadSharedMaterials(){
+ try{const response=await fetch('./materials.json? v=1'.replace(' ',''),{cache:'no-store'});if(!response.ok)throw new Error('HTTP '+response.status);sharedMaterials=await response.json();}
+ catch(err){console.warn('Daftar materi bersama belum dapat dimuat:',err);sharedMaterials={};}
+}
 function save(){localStorage.setItem(KEY,JSON.stringify(data));localStorage.setItem(ORDER_KEY,JSON.stringify(names));render();}
 function safe(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function validUrl(s){try{let u=new URL(s);return ["http:","https:"].includes(u.protocol)}catch{return false}}
@@ -213,7 +165,7 @@ async function render(){
  $("progressText").textContent=`${completed} dari ${names.length}`;$("progressPct").textContent=pct+"%";$("progressFill").style.width=pct+"%";
  const oldUrls=Object.values(fileUrls);oldUrls.forEach(u=>URL.revokeObjectURL(u));fileUrls={};
  for(const n of names){for(const f of data[n].files||[]){const blob=await readBlob(f.id);if(blob)fileUrls[f.id]=URL.createObjectURL(blob);}}
- $("subjects").innerHTML=names.map(n=>{let d=data[n],open=active===n;return `<article class="subject"><div class="subject-head" data-open="${safe(n)}"><input type="checkbox" data-done="${safe(n)}" ${d.done?"checked":""} aria-label="Tandai selesai"><span class="subject-name">${safe(n)}</span><span class="count">${(d.youtube||[]).length} video · ${d.files.length} file</span><span>${open?"⌃":"›"}</span></div>${open?`<div class="resources"><div class="section-title">▶ VIDEO PEMBELAJARAN</div>${(d.youtube||[]).length?d.youtube.map(x=>`<div class="resource"><span class="tag">YT</span><a href="${safe(x.url)}" target="_blank" rel="noopener">${safe(x.title)}</a></div>`).join(""):'<div class="empty">Belum ada video.</div>'}<div class="section-title">▣ FILE MATERI</div>${d.files.length?d.files.map(x=>`<div class="resource"><span class="tag">FILE</span><a href="${fileUrls[x.id]||x.url||'#'}" ${fileUrls[x.id]?'download="'+safe(x.title)+'"':''}>${safe(x.title)}</a></div>`).join(""):'<div class="empty">Belum ada file.</div>'}</div>`:""}</article>`}).join("");
+ $("subjects").innerHTML=names.map(n=>{let d=data[n],open=active===n,shared=Array.isArray(sharedMaterials[n])?sharedMaterials[n]:[],local=d.files||[];return `<article class="subject"><div class="subject-head" data-open="${safe(n)}"><input type="checkbox" data-done="${safe(n)}" ${d.done?"checked":""} aria-label="Tandai selesai"><span class="subject-name">${safe(n)}</span><span class="count">${(d.youtube||[]).length} video · ${shared.length+local.length} materi</span><span>${open?"⌃":"›"}</span></div>${open?`<div class="resources"><div class="section-title">▶ VIDEO PEMBELAJARAN</div>${(d.youtube||[]).length?d.youtube.map(x=>`<div class="resource"><span class="tag">YT</span><a href="${safe(x.url)}" target="_blank" rel="noopener">${safe(x.title)}</a></div>`).join(""):'<div class="empty">Belum ada video.</div>'}<div class="section-title">▣ FILE MATERI</div>${shared.length?shared.map(x=>`<div class="resource"><span class="tag">FILE</span><a href="${safe(x.url)}" target="_blank" rel="noopener">${safe(x.title)}</a></div>`).join(""):''}${local.length?local.map(x=>`<div class="resource"><span class="tag">LOKAL</span><a href="${fileUrls[x.id]||'#'}" ${fileUrls[x.id]?'download="'+safe(x.title)+'"':''}>${safe(x.title)}</a></div>`).join(""):''}${!shared.length&&!local.length?'<div class="empty">Belum ada materi.</div>':''}</div>`:""}</article>`}).join("");
  const previous=names.includes(active)?active:$("subjectSelect").value;
  $("subjectSelect").innerHTML=names.map(n=>`<option value="${safe(n)}">${safe(n)}</option>`).join("");
  if(names.includes(previous))$("subjectSelect").value=previous;
@@ -278,7 +230,6 @@ $("cancelGate").onclick=closeAdminGate;
 $("adminGate").addEventListener("click",e=>{if(e.target.id==="adminGate")closeAdminGate();});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeAdminGate();});
 $("closeEditor").onclick=()=>$("editor").classList.add("hidden");
-$("exportBackup").onclick=exportAllBackup;
 $("subjectSelect").onchange=()=>{active=$("subjectSelect").value;renderManage();render();};
 $("saveSubjectName").onclick=()=>{let old=$("subjectSelect").value,nn=$("renameSubject").value.trim();if(!nn){alert("Nama stase tidak boleh kosong.");return;}if(nn!==old&&names.includes(nn)){alert("Nama stase tersebut sudah ada.");return;}let idx=names.indexOf(old);names[idx]=nn;data[nn]=data[old];delete data[old];if(active===old)active=nn;save();$("subjectSelect").value=nn;renderManage();};
 $("addSubject").onclick=()=>{let n=$("newSubject").value.trim();if(!n){alert("Masukkan nama stase.");return;}if(names.includes(n)){alert("Stase sudah ada.");return;}names.push(n);data[n]={done:false,files:[],youtube:[]};$("newSubject").value="";save();$("subjectSelect").value=n;renderManage();};
@@ -286,13 +237,13 @@ $("deleteSubject").onclick=()=>{let n=$("subjectSelect").value;if(names.length<=
 $("moveUp").onclick=()=>moveSubject(-1);$("moveDown").onclick=()=>moveSubject(1);
 function moveSubject(dir){let n=$("subjectSelect").value,i=names.indexOf(n),j=i+dir;if(j<0||j>=names.length)return;[names[i],names[j]]=[names[j],names[i]];save();$("subjectSelect").value=n;renderManage();}
 $("addYoutube").onclick=()=>{const n=$("subjectSelect").value,title=$("ytTitle").value.trim(),url=$("ytUrl").value.trim();if(!title||!url){alert("Isi judul dan link YouTube.");return;}if(!validUrl(url)||!/(youtube\.com|youtu\.be)$/i.test(new URL(url).hostname.replace(/^www\./,""))){alert("Masukkan link YouTube yang valid.");return;}data[n].youtube.push({title,url});$("ytTitle").value="";$("ytUrl").value="";save();};
-$("fileUpload").onchange=async()=>{const n=$("subjectSelect").value,files=[...$("fileUpload").files];if(!files.length)return;for(const file of files){const id="f_"+Date.now()+"_"+Math.random().toString(36).slice(2);await storeBlob(id,file);data[n].files.push({id,title:file.name});}$("fileUpload").value="";save();};
+
 $("editor").addEventListener("click",async e=>{
  let b=e.target.closest("[data-remove]");if(b){const i=Number(b.dataset.remove),item=data[$("subjectSelect").value].files[i];await removeBlob(item.id);data[$("subjectSelect").value].files.splice(i,1);save();return;}
  b=e.target.closest("[data-save-entry]");if(b){const i=Number(b.dataset.saveEntry),title=$("manageList").querySelector(`[data-edit-title="${i}"]`).value.trim();if(!title){alert("Nama file tidak boleh kosong.");return;}data[$("subjectSelect").value].files[i].title=title;save();return;}
  b=e.target.closest("[data-remove-yt]");if(b){data[$("subjectSelect").value].youtube.splice(Number(b.dataset.removeYt),1);save();return;}
  b=e.target.closest("[data-save-yt]");if(b){const i=Number(b.dataset.saveYt),row=b.closest(".entry"),title=row.querySelector(`[data-edit-yt-title="${i}"]`).value.trim(),url=row.querySelector(`[data-edit-yt-url="${i}"]`).value.trim();if(!title||!validUrl(url)||!/(youtube\.com|youtu\.be)$/i.test(new URL(url).hostname.replace(/^www\./,""))){alert("Periksa kembali judul dan link YouTube.");return;}data[$("subjectSelect").value].youtube[i]={title,url};save();}
 });
-render();
+loadSharedMaterials().then(render);
 </script>
 </body></html>
