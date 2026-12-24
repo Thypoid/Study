@@ -1,3 +1,4 @@
+
 {
   "Interna": {
     "files": [],
@@ -6,17 +7,17 @@
   "Anak": {
     "files": [
       {
-        "title": "PDF",
+        "title": "Materi Anak",
         "url": "https://drive.google.com/drive/folders/1gT8JBnTD-f4CwPQUZ0gTIQDCtB14HMSb?hl=id-ID"
-      },
+      }
     ],
     "youtube": [
       {
-        "title": "Video Part 1",
+        "title": "Part 1",
         "url": "https://youtu.be/d1s2ObnuZsU?si=WrX4dtAT10G04NGS"
       },
       {
-        "title": "Video Part 2",
+        "title": "Part 2",
         "url": "https://youtu.be/D2P2yWWBIc0?si=9xX3gstDmqM25aXS"
       }
     ]
