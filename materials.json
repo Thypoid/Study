@@ -95,12 +95,40 @@
     ]
   },
   "Obgyn": {
-    "files": [],
-    "youtube": []
+    "files": [
+       {
+        "title": "Obgyn",
+        "url": "https://drive.google.com/drive/folders/1uW5QyPcDB4XDJPtuN3JLmcKOXBgD5jKr?hl=id-ID"
+      }
+    ],
+    "youtube": [
+       {
+        "title": "Part 1",
+        "url": "https://youtu.be/gFEk1_FNFFw?si=-QMGgyzUk5pnnfJ_"
+      },
+      {
+        "title": "Part 2",
+        "url": "https://youtu.be/QyxshLS79Pc?si=iwIJm5x-axuSgByP"
+      }
+    ]
   },
   "Neurologi": {
-    "files": [],
-    "youtube": []
+    "files": [
+      {
+        "title": "Neurologi",
+        "url": "https://drive.google.com/drive/folders/1EoKzQq_-FtDa2VMXCBqVpRQot7xm6zAi?hl=id-ID"
+      }
+    ],
+    "youtube": [
+      {
+        "title": "Part 1",
+        "url": "https://youtu.be/CzljNXlktE0?si=kpfk1-DjcD43P9Cu"
+      },
+      {
+        "title": "Part 2",
+        "url": "https://youtu.be/CzljNXlktE0?si=7ef3v3PipXuSinTd
+      }
+    ]
   },
   "Jiwa": {
     "files": [],
