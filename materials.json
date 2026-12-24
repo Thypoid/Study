@@ -1,10 +1,10 @@
 {
   "Interna": {
-    "materials": [],
-    "videos": []
+    "files": [],
+    "youtube": []
   },
   "Anak": {
-    "materials": [
+    "files": [
       {
         "title": "Coretan 1",
         "url": "https://drive.google.com/drive/folders/1lNXunm_Erm5_L_KdrfMjBexrbId7_CGy?hl=id-ID"
@@ -14,7 +14,7 @@
         "url": "https://drive.google.com/drive/folders/1lNXunm_Erm5_L_KdrfMjBexrbId7_CGy?hl=id-ID"
       }
     ],
-    "videos": [
+    "youtube": [
       {
         "title": "Video Pembelajaran Part 1",
         "url": "https://youtu.be/d1s2ObnuZsU?si=WrX4dtAT10G04NGS"
@@ -26,39 +26,39 @@
     ]
   },
   "Bedah": {
-    "materials": [],
-    "videos": []
+    "files": [],
+    "youtube": []
   },
   "Obgyn": {
-    "materials": [],
-    "videos": []
+    "files": [],
+    "youtube": []
   },
   "Neurologi": {
-    "materials": [],
-    "videos": []
+    "files": [],
+    "youtube": []
   },
   "Jiwa": {
-    "materials": [],
-    "videos": []
+    "files": [],
+    "youtube": []
   },
   "Mata": {
-    "materials": [],
-    "videos": []
+    "files": [],
+    "youtube": []
   },
   "THT": {
-    "materials": [],
-    "videos": []
+    "files": [],
+    "youtube": []
   },
   "Kulit": {
-    "materials": [],
-    "videos": []
+    "files": [],
+    "youtube": []
   },
   "Forensik": {
-    "materials": [],
-    "videos": []
+    "files": [],
+    "youtube": []
   },
   "IKM": {
-    "materials": [],
-    "videos": []
+    "files": [],
+    "youtube": []
   }
 }

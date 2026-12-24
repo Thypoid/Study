@@ -113,10 +113,11 @@ input:focus,select:focus{border-color:#b77d49;box-shadow:0 0 0 3px rgba(183,125,
  <div class="count" style="margin-top:15px">Video untuk stase ini:</div><div id="youtubeManageList"></div>
  </div>
  <div class="manage-tools">
- <h3>3. Materi bersama (Google Drive)</h3>
- <p>Daftar materi bersama diatur melalui file <b>materials.json</b> di GitHub. Tambahkan judul dan link Google Drive di file tersebut, lalu tekan <b>Commit changes</b>. Materi akan tampil untuk semua pengunjung setelah GitHub Pages memperbarui situs.</p>
- <small class="note">Pastikan akses file Google Drive diatur menjadi “Siapa saja yang memiliki link — Pelihat”. Materi lama yang pernah diunggah langsung dari perangkat tetap tersimpan lokal dan tidak otomatis dibagikan.</small>
- <div class="count" style="margin-top:15px">Materi lokal lama (hanya perangkat ini):</div><div id="manageList"></div>
+ <h3>3. Masukkan file</h3>
+ <label for="fileUpload">Pilih file dari laptop (PDF, DOCX, PPTX, dan lainnya)</label>
+ <input id="fileUpload" type="file" multiple style="display:block;width:100%;padding:12px;border:1px dashed #b9c9e3;border-radius:11px;background:#fff">
+ <div class="count" style="margin-top:15px">File untuk stase ini:</div><div id="manageList"></div>
+ <small class="note">File disimpan di browser pada perangkat ini. Untuk membukanya di perangkat atau browser lain, file perlu ditambahkan kembali.</small>
  </div>
 </section>
 </main>
@@ -152,11 +153,6 @@ async function storeBlob(id,blob){const db=await fileDB;return new Promise((reso
 async function readBlob(id){const db=await fileDB;return new Promise((resolve,reject)=>{const req=db.transaction("files").objectStore("files").get(id);req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});}
 async function removeBlob(id){const db=await fileDB;return new Promise((resolve,reject)=>{const tx=db.transaction("files","readwrite");tx.objectStore("files").delete(id);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);});}
 let fileUrls={};
-let sharedMaterials={};
-async function loadSharedMaterials(){
- try{const response=await fetch('./materials.json? v=1'.replace(' ',''),{cache:'no-store'});if(!response.ok)throw new Error('HTTP '+response.status);sharedMaterials=await response.json();}
- catch(err){console.warn('Daftar materi bersama belum dapat dimuat:',err);sharedMaterials={};}
-}
 function save(){localStorage.setItem(KEY,JSON.stringify(data));localStorage.setItem(ORDER_KEY,JSON.stringify(names));render();}
 function safe(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function validUrl(s){try{let u=new URL(s);return ["http:","https:"].includes(u.protocol)}catch{return false}}
@@ -164,8 +160,8 @@ async function render(){
  const completed=names.filter(n=>data[n].done).length,pct=Math.round(completed/names.length*100);
  $("progressText").textContent=`${completed} dari ${names.length}`;$("progressPct").textContent=pct+"%";$("progressFill").style.width=pct+"%";
  const oldUrls=Object.values(fileUrls);oldUrls.forEach(u=>URL.revokeObjectURL(u));fileUrls={};
- for(const n of names){for(const f of data[n].files||[]){const blob=await readBlob(f.id);if(blob)fileUrls[f.id]=URL.createObjectURL(blob);}}
- $("subjects").innerHTML=names.map(n=>{let d=data[n],open=active===n,shared=Array.isArray(sharedMaterials[n])?sharedMaterials[n]:[],local=d.files||[];return `<article class="subject"><div class="subject-head" data-open="${safe(n)}"><input type="checkbox" data-done="${safe(n)}" ${d.done?"checked":""} aria-label="Tandai selesai"><span class="subject-name">${safe(n)}</span><span class="count">${(d.youtube||[]).length} video · ${shared.length+local.length} materi</span><span>${open?"⌃":"›"}</span></div>${open?`<div class="resources"><div class="section-title">▶ VIDEO PEMBELAJARAN</div>${(d.youtube||[]).length?d.youtube.map(x=>`<div class="resource"><span class="tag">YT</span><a href="${safe(x.url)}" target="_blank" rel="noopener">${safe(x.title)}</a></div>`).join(""):'<div class="empty">Belum ada video.</div>'}<div class="section-title">▣ FILE MATERI</div>${shared.length?shared.map(x=>`<div class="resource"><span class="tag">FILE</span><a href="${safe(x.url)}" target="_blank" rel="noopener">${safe(x.title)}</a></div>`).join(""):''}${local.length?local.map(x=>`<div class="resource"><span class="tag">LOKAL</span><a href="${fileUrls[x.id]||'#'}" ${fileUrls[x.id]?'download="'+safe(x.title)+'"':''}>${safe(x.title)}</a></div>`).join(""):''}${!shared.length&&!local.length?'<div class="empty">Belum ada materi.</div>':''}</div>`:""}</article>`}).join("");
+ for(const n of names){for(const f of data[n].files||[]){if(f.id){const blob=await readBlob(f.id);if(blob)fileUrls[f.id]=URL.createObjectURL(blob);}}}
+ $("subjects").innerHTML=names.map(n=>{let d=data[n],open=active===n;return `<article class="subject"><div class="subject-head" data-open="${safe(n)}"><input type="checkbox" data-done="${safe(n)}" ${d.done?"checked":""} aria-label="Tandai selesai"><span class="subject-name">${safe(n)}</span><span class="count">${(d.youtube||[]).length} video · ${d.files.length} file</span><span>${open?"⌃":"›"}</span></div>${open?`<div class="resources"><div class="section-title">▶ VIDEO PEMBELAJARAN</div>${(d.youtube||[]).length?d.youtube.map(x=>`<div class="resource"><span class="tag">YT</span><a href="${safe(x.url)}" target="_blank" rel="noopener">${safe(x.title)}</a></div>`).join(""):'<div class="empty">Belum ada video.</div>'}<div class="section-title">▣ FILE MATERI</div>${d.files.length?d.files.map(x=>`<div class="resource"><span class="tag">FILE</span><a href="${fileUrls[x.id]||x.url||'#'}" ${fileUrls[x.id]?'download="'+safe(x.title)+'"':'target="_blank" rel="noopener"'}>${safe(x.title)}</a></div>`).join(""):'<div class="empty">Belum ada file.</div>'}</div>`:""}</article>`}).join("");
  const previous=names.includes(active)?active:$("subjectSelect").value;
  $("subjectSelect").innerHTML=names.map(n=>`<option value="${safe(n)}">${safe(n)}</option>`).join("");
  if(names.includes(previous))$("subjectSelect").value=previous;
@@ -237,13 +233,44 @@ $("deleteSubject").onclick=()=>{let n=$("subjectSelect").value;if(names.length<=
 $("moveUp").onclick=()=>moveSubject(-1);$("moveDown").onclick=()=>moveSubject(1);
 function moveSubject(dir){let n=$("subjectSelect").value,i=names.indexOf(n),j=i+dir;if(j<0||j>=names.length)return;[names[i],names[j]]=[names[j],names[i]];save();$("subjectSelect").value=n;renderManage();}
 $("addYoutube").onclick=()=>{const n=$("subjectSelect").value,title=$("ytTitle").value.trim(),url=$("ytUrl").value.trim();if(!title||!url){alert("Isi judul dan link YouTube.");return;}if(!validUrl(url)||!/(youtube\.com|youtu\.be)$/i.test(new URL(url).hostname.replace(/^www\./,""))){alert("Masukkan link YouTube yang valid.");return;}data[n].youtube.push({title,url});$("ytTitle").value="";$("ytUrl").value="";save();};
-
+$("fileUpload").onchange=async()=>{const n=$("subjectSelect").value,files=[...$("fileUpload").files];if(!files.length)return;for(const file of files){const id="f_"+Date.now()+"_"+Math.random().toString(36).slice(2);await storeBlob(id,file);data[n].files.push({id,title:file.name});}$("fileUpload").value="";save();};
 $("editor").addEventListener("click",async e=>{
- let b=e.target.closest("[data-remove]");if(b){const i=Number(b.dataset.remove),item=data[$("subjectSelect").value].files[i];await removeBlob(item.id);data[$("subjectSelect").value].files.splice(i,1);save();return;}
+ let b=e.target.closest("[data-remove]");if(b){const i=Number(b.dataset.remove),item=data[$("subjectSelect").value].files[i];if(item.id)await removeBlob(item.id);data[$("subjectSelect").value].files.splice(i,1);save();return;}
  b=e.target.closest("[data-save-entry]");if(b){const i=Number(b.dataset.saveEntry),title=$("manageList").querySelector(`[data-edit-title="${i}"]`).value.trim();if(!title){alert("Nama file tidak boleh kosong.");return;}data[$("subjectSelect").value].files[i].title=title;save();return;}
  b=e.target.closest("[data-remove-yt]");if(b){data[$("subjectSelect").value].youtube.splice(Number(b.dataset.removeYt),1);save();return;}
  b=e.target.closest("[data-save-yt]");if(b){const i=Number(b.dataset.saveYt),row=b.closest(".entry"),title=row.querySelector(`[data-edit-yt-title="${i}"]`).value.trim(),url=row.querySelector(`[data-edit-yt-url="${i}"]`).value.trim();if(!title||!validUrl(url)||!/(youtube\.com|youtu\.be)$/i.test(new URL(url).hostname.replace(/^www\./,""))){alert("Periksa kembali judul dan link YouTube.");return;}data[$("subjectSelect").value].youtube[i]={title,url};save();}
 });
-loadSharedMaterials().then(render);
+async function loadSharedResources(){
+ try{
+  const response=await fetch("./materials.json?ts="+Date.now(),{cache:"no-store"});
+  if(!response.ok)throw new Error("materials.json tidak ditemukan (HTTP "+response.status+")");
+  const shared=await response.json();
+  for(const n of Object.keys(shared||{})){
+   if(!names.includes(n))continue;
+   const entry=shared[n];
+   let sharedFiles=[],sharedVideos=[];
+   if(Array.isArray(entry)){
+    for(const item of entry){
+     if(!item||!item.url)continue;
+     const isVideo=item.type==="youtube"||/(youtube\\.com|youtu\\.be)/i.test(item.url);
+     (isVideo?sharedVideos:sharedFiles).push(item);
+    }
+   }else if(entry&&typeof entry==="object"){
+    sharedFiles=entry.files||entry.materials||[];
+    sharedVideos=entry.youtube||entry.videos||[];
+   }
+   data[n].files||=[];
+   data[n].youtube||=[];
+   const addUnique=(target,items)=>items.forEach(item=>{
+    if(!item||!item.url)return;
+    const clean={title:item.title||"Materi",url:item.url};
+    if(!target.some(existing=>existing.url===clean.url))target.push(clean);
+   });
+   addUnique(data[n].files,sharedFiles);
+   addUnique(data[n].youtube,sharedVideos);
+  }
+ }catch(err){console.warn("Materi bersama belum dimuat:",err);}
+}
+loadSharedResources().finally(()=>render());
 </script>
 </body></html>
