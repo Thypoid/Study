@@ -1,4 +1,3 @@
-
 {
   "Interna": {
     "files": [
@@ -8,45 +7,55 @@
       }
     ],
     "youtube": [
-       {
+      {
         "title": "Pulmo",
-        "url": "https://youtu.be/9tPp1clHngE?si=2JFibDfMLu1hCIxf"
+        "url": "https://youtu.be/9tPp1clHngE?si=2JFibDfMLu1hCIxf",
+        "category": "Video Mediko"
       },
       {
         "title": "Nefro",
-        "url": "https://youtu.be/iejNLpJvLpY?si=NP2S2vt_uzhqdDZ2"
+        "url": "https://youtu.be/iejNLpJvLpY?si=NP2S2vt_uzhqdDZ2",
+        "category": "Video Mediko"
       },
       {
-      "title": "Endo",
-        "url": "https://youtu.be/na04_GLrlb4?si=PcNKOsPYw2KPaueI"
+        "title": "Endo",
+        "url": "https://youtu.be/na04_GLrlb4?si=PcNKOsPYw2KPaueI",
+        "category": "Video Mediko"
       },
-       {
-      "title": "GEH",
-        "url": "https://youtu.be/TFs1RS0jzRw?si=hP1mtbZNs8H5ntoq"
+      {
+        "title": "GEH",
+        "url": "https://youtu.be/TFs1RS0jzRw?si=hP1mtbZNs8H5ntoq",
+        "category": "Video Mediko"
       },
-       {
-      "title": "Nefro",
-        "url": "https://youtu.be/5Ik8xtMtXbg?si=pA2g3hA5thfT2K_d"
+      {
+        "title": "Nefro",
+        "url": "https://youtu.be/5Ik8xtMtXbg?si=pA2g3hA5thfT2K_d",
+        "category": "Video Mediko"
       },
-       {
-      "title": "Infeksi",
-        "url": "https://youtu.be/0DBPm05co4w?si=OMv4437IVhe4ZsGG"
+      {
+        "title": "Infeksi",
+        "url": "https://youtu.be/0DBPm05co4w?si=OMv4437IVhe4ZsGG",
+        "category": "Video Mediko"
       },
-        {
-      "title": "Hema 1",
-        "url": "https://youtu.be/0EYFppGLKPg?si=lByCt_QbQkxSoc4G"
+      {
+        "title": "Hema 1",
+        "url": "https://youtu.be/0EYFppGLKPg?si=lByCt_QbQkxSoc4G",
+        "category": "Video Mediko"
       },
-       {
-      "title": "Hema 2",
-        "url": "https://youtu.be/X4M2GnpvBVU?si=62U6YuqlwPCkkr9z"
+      {
+        "title": "Hema 2",
+        "url": "https://youtu.be/X4M2GnpvBVU?si=62U6YuqlwPCkkr9z",
+        "category": "Video Mediko"
       },
-        {
-      "title": "Kardio 1",
-        "url": "https://youtu.be/X4M2GnpvBVU?si=62U6YuqlwPCkkr9z"
+      {
+        "title": "Kardio 1",
+        "url": "https://youtu.be/X4M2GnpvBVU?si=62U6YuqlwPCkkr9z",
+        "category": "Video Mediko"
       },
-        {
-      "title": "Kardio 2",
-        "url": "https://youtu.be/8yfuvvdIUKs?si=vylty6wjeLPxukEZ"
+      {
+        "title": "Kardio 2",
+        "url": "https://youtu.be/8yfuvvdIUKs?si=vylty6wjeLPxukEZ",
+        "category": "Video Mediko"
       }
     ]
   },
@@ -60,17 +69,15 @@
     "youtube": [
       {
         "title": "Part 1",
-        "url": "https://youtu.be/d1s2ObnuZsU?si=WrX4dtAT10G04NGS"
+        "url": "https://youtu.be/d1s2ObnuZsU?si=WrX4dtAT10G04NGS",
+        "category": "Video Mediko"
       },
       {
         "title": "Part 2",
-        "url": "https://youtu.be/D2P2yWWBIc0?si=9xX3gstDmqM25aXS"
+        "url": "https://youtu.be/D2P2yWWBIc0?si=9xX3gstDmqM25aXS",
+        "category": "Video Mediko"
       }
     ]
-  },
-  "Bedah": {
-    "files": [],
-    "youtube": []
   },
   "Bedah": {
     "files": [
@@ -82,33 +89,38 @@
     "youtube": [
       {
         "title": "Part 1",
-        "url": "https://youtu.be/FTaeh8w4mMc?si=mdp0mKkerGINbuK5"
+        "url": "https://youtu.be/FTaeh8w4mMc?si=mdp0mKkerGINbuK5",
+        "category": "Video Mediko"
       },
       {
         "title": "Part 2",
-        "url": "https://youtu.be/OqEK13XFe-Q?si=GtQDr3pEaazkTLQP"
+        "url": "https://youtu.be/OqEK13XFe-Q?si=GtQDr3pEaazkTLQP",
+        "category": "Video Mediko"
       },
       {
         "title": "Muskulo",
-        "url": "https://youtu.be/EaD2xuzzrII?si=FBOOpmiWoEWkxvKs"
-      }  
+        "url": "https://youtu.be/EaD2xuzzrII?si=FBOOpmiWoEWkxvKs",
+        "category": "Video Mediko"
+      }
     ]
   },
   "Obgyn": {
     "files": [
-       {
+      {
         "title": "Obgyn",
         "url": "https://drive.google.com/drive/folders/1uW5QyPcDB4XDJPtuN3JLmcKOXBgD5jKr?hl=id-ID"
       }
     ],
     "youtube": [
-       {
+      {
         "title": "Part 1",
-        "url": "https://youtu.be/9GPoteBmdcY?si=R4VEAF6ToM2gtEee"
+        "url": "https://youtu.be/9GPoteBmdcY?si=R4VEAF6ToM2gtEee",
+        "category": "Video Mediko"
       },
       {
         "title": "Part 2",
-        "url": "https://youtu.be/pXEeZOalcfo?si=koy7aBJ_610SzlUM"
+        "url": "https://youtu.be/pXEeZOalcfo?si=koy7aBJ_610SzlUM",
+        "category": "Video Mediko"
       }
     ]
   },
@@ -122,11 +134,13 @@
     "youtube": [
       {
         "title": "Part 1",
-        "url": "https://youtu.be/fxlKGuZQR9A?si=HbAFh2EQGJFsD4v_"
+        "url": "https://youtu.be/fxlKGuZQR9A?si=HbAFh2EQGJFsD4v_",
+        "category": "Video Mediko"
       },
       {
         "title": "Part 2",
-        "url": "https://youtu.be/pXEeZOalcfo?si=koy7aBJ_610SzlUM"
+        "url": "https://youtu.be/pXEeZOalcfo?si=koy7aBJ_610SzlUM",
+        "category": "Video Mediko"
       }
     ]
   },
@@ -138,31 +152,35 @@
       }
     ],
     "youtube": [
-       {
+      {
         "title": "Part 1",
-        "url": "https://youtu.be/440B8PvmM2Q?si=QpD6AZ-g_w2Mxz1m"
+        "url": "https://youtu.be/440B8PvmM2Q?si=QpD6AZ-g_w2Mxz1m",
+        "category": "Video Mediko"
       },
       {
         "title": "Part 2",
-        "url": "https://youtu.be/-5ZOHWeDWyo?si=6lf0DcgjP13IDXsW"
+        "url": "https://youtu.be/-5ZOHWeDWyo?si=6lf0DcgjP13IDXsW",
+        "category": "Video Mediko"
       }
     ]
   },
   "Mata": {
     "files": [
-        {
+      {
         "title": "Mata",
         "url": "https://drive.google.com/drive/folders/1nvcqM1q20qP-HxptG54qeI9dnAJD_4xU?hl=id-ID"
       }
     ],
     "youtube": [
-       {
+      {
         "title": "Part 1",
-        "url": "https://youtu.be/YawPLf0U8RQ?si=Jfgcm-i7d5O5bSKl"
+        "url": "https://youtu.be/YawPLf0U8RQ?si=Jfgcm-i7d5O5bSKl",
+        "category": "Video Mediko"
       },
       {
         "title": "Part 2",
-        "url": "https://youtu.be/6ojkh8Butko?si=MFGc680ilvcrPveM"
+        "url": "https://youtu.be/6ojkh8Butko?si=MFGc680ilvcrPveM",
+        "category": "Video Mediko"
       }
     ]
   },
@@ -176,49 +194,54 @@
     "youtube": [
       {
         "title": "Part 1",
-        "url": "https://youtu.be/pSeWfqRxfxw?si=ju3Q_oFVfFmBIxA7"
+        "url": "https://youtu.be/pSeWfqRxfxw?si=ju3Q_oFVfFmBIxA7",
+        "category": "Video Mediko"
       },
-       {
+      {
         "title": "Part 2",
-        "url": "https://youtu.be/Yt6myMB9z3w?si=tiRGAMJV3oUPVSNM"
+        "url": "https://youtu.be/Yt6myMB9z3w?si=tiRGAMJV3oUPVSNM",
+        "category": "Video Mediko"
       }
     ]
   },
   "Kulit": {
     "files": [
-       {
+      {
         "title": "Kulit",
         "url": "https://drive.google.com/drive/folders/1vwbegtsm3QgTR92hAjqjdIqoyU8QDfz8?hl=id-ID"
       }
     ],
     "youtube": [
-            {
+      {
         "title": "Part 1",
-        "url": "https://youtu.be/bXGpvuBtIaY?si=6OqhLV6-5o4iCUo1"
+        "url": "https://youtu.be/bXGpvuBtIaY?si=6OqhLV6-5o4iCUo1",
+        "category": "Video Mediko"
       },
-         {
+      {
         "title": "Part 2",
-        "url": "https://youtu.be/HfbUysxo4Pk?si=ISgHF5Ohd0XB-kLx"
+        "url": "https://youtu.be/HfbUysxo4Pk?si=ISgHF5Ohd0XB-kLx",
+        "category": "Video Mediko"
       }
     ]
   },
   "Forensik": {
     "files": [
-        {
+      {
         "title": "Forensik",
         "url": "https://drive.google.com/drive/folders/1H5fd3hxFRiIm4FzTxiDD8lZHwDO0PQAa?hl=id-ID"
       }
     ],
     "youtube": [
-       {
+      {
         "title": "Forensik",
-        "url": "https://youtu.be/pffNy85ELgc?si=EyLd06QF1R-CvFh2"
+        "url": "https://youtu.be/pffNy85ELgc?si=EyLd06QF1R-CvFh2",
+        "category": "Video Mediko"
       }
     ]
   },
   "IKM": {
     "files": [
-       {
+      {
         "title": "IKM",
         "url": "https://drive.google.com/drive/folders/13yfNyMCoIs73_5sc74I7rMxulDn32_KA?hl=id-ID"
       }
@@ -226,12 +249,18 @@
     "youtube": [
       {
         "title": "Part 1",
-        "url": "https://youtu.be/g4pl4MISgho?si=2-YZWQ5DERjhynB9"
+        "url": "https://youtu.be/g4pl4MISgho?si=2-YZWQ5DERjhynB9",
+        "category": "Video Mediko"
       },
       {
         "title": "Part 2",
-        "url": "https://youtu.be/xIy5YJh7nns?si=rvW8ejuaFwJHNPvx"
+        "url": "https://youtu.be/xIy5YJh7nns?si=rvW8ejuaFwJHNPvx",
+        "category": "Video Mediko"
       }
     ]
+  },
+  "Another": {
+    "files": [],
+    "youtube": []
   }
 }
