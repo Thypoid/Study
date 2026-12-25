@@ -62,10 +62,50 @@
         "category": "Video Mediko"
       },
       {
-        "title": "Pulmo",
-        "url": "https://youtu.be/8yfuvvdIUKs?si=vylty6wjeLPxukEZ",
+        "title": "Kardio",
+        "url": "https://youtu.be/JQOv-ljwaMU?si=D0D5Yt7Fswiz-dS1",
         "category": "Video Medsense"
-      }
+      },
+      {
+        "title": "Pulmo 1",
+        "url": "https://youtu.be/aAcYAkSM4BE?si=TdUDkG6nqYc42oYx",
+        "category": "Video Medsense"
+      },
+      {
+        "title": "Pulmo 2",
+        "url": "https://youtu.be/YiIf2MD9uzI?si=owTpDXWMpsf3nKOT",
+        "category": "Video Medsense"
+      },
+      {
+        "title": "Nefro-Rheuma",
+        "url": "https://youtu.be/dvz3sQmiz-c?si=FRYNklgjHLXq--b_",
+        "category": "Video Medsense"
+      },
+      {
+        "title": "Endo",
+        "url": "https://youtu.be/qcvZqzCb1x0?si=t1bslDVpgqqjLPlR",
+        "category": "Video Medsense"
+      },
+      {
+        "title": "Hema",
+        "url": "https://youtu.be/1l1moE-1Ji4?si=Pqw8ZccKc1HAigSq",
+        "category": "Video Medsense"
+      },
+      {
+        "title": "GEH",
+        "url": "https://youtu.be/8yb4kMIiWd4?si=bNjgUPQmFajPoEro",
+        "category": "Video Medsense"
+      },
+      {
+        "title": "Tropis 1",
+        "url": "https://youtu.be/I90xcrTwKlk?si=o2S5xeZnvMjeP59Z",
+        "category": "Video Medsense"
+      },
+      {
+        "title": "Tropis 2",
+        "url": "https://youtu.be/ryb-sHEAAPI?si=WEAmwsYtmgQ5wuOv",
+        "category": "Video Medsense"
+     } 
     ]
   },
   "Anak": {
