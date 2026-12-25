@@ -278,6 +278,9 @@ async function loadSharedResources(){
     }));
     const sharedUrls=new Set(sharedClean.map(item=>item.url));
     const localOnly=(localItems||[]).filter(item=>item&&item.url&&!sharedUrls.has(item.url));
+    // Untuk video, jika JSON menyediakan daftar, tampilkan hanya daftar JSON
+    // agar video lokal lama tidak menambah duplikat atau mengacaukan urutan.
+    if(isVideo && sharedClean.length) return sharedClean;
     return [...sharedClean,...localOnly];
    };
    data[n].files=mergeSharedFirst(data[n].files,sharedFiles,false);
