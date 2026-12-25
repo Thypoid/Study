@@ -267,20 +267,21 @@ async function loadSharedResources(){
    }
    data[n].files||=[];
    data[n].youtube||=[];
-   const addUnique=(target,items)=>items.forEach(item=>{
-    if(!item||!item.url)return;
-    const clean={title:item.title||"Materi",url:item.url,category:item.category||"Video Mediko"};
-    const existing=target.find(entry=>entry.url===clean.url);
-    if(existing){
-     // materials.json menjadi sumber utama judul/link bersama; perbarui judul lama yang tersimpan lokal.
-     if(item.title)existing.title=item.title;
-     if(item.category)existing.category=item.category;
-    }else{
-     target.push(clean);
-    }
-   });
-   addUnique(data[n].files,sharedFiles);
-   addUnique(data[n].youtube,sharedVideos);
+   // Materi dari materials.json menjadi urutan utama dan metadata bersama.
+   // Entri lokal yang tidak ada di JSON tetap dipertahankan setelah daftar bersama.
+   const mergeSharedFirst=(localItems,sharedItems,isVideo=false)=>{
+    const sharedClean=(sharedItems||[]).filter(item=>item&&item.url).map(item=>({
+     ...item,
+     title:item.title||"Materi",
+     url:item.url,
+     ...(isVideo?{category:item.category||(n==="Another"?"Video Radiologi":"Video Mediko")}:{})
+    }));
+    const sharedUrls=new Set(sharedClean.map(item=>item.url));
+    const localOnly=(localItems||[]).filter(item=>item&&item.url&&!sharedUrls.has(item.url));
+    return [...sharedClean,...localOnly];
+   };
+   data[n].files=mergeSharedFirst(data[n].files,sharedFiles,false);
+   data[n].youtube=mergeSharedFirst(data[n].youtube,sharedVideos,true);
   }
  }catch(err){console.warn("Materi bersama belum dimuat:",err);}
 }
