@@ -270,7 +270,14 @@ async function loadSharedResources(){
    const addUnique=(target,items)=>items.forEach(item=>{
     if(!item||!item.url)return;
     const clean={title:item.title||"Materi",url:item.url,category:item.category||"Video Mediko"};
-    if(!target.some(existing=>existing.url===clean.url))target.push(clean);
+    const existing=target.find(entry=>entry.url===clean.url);
+    if(existing){
+     // materials.json menjadi sumber utama judul/link bersama; perbarui judul lama yang tersimpan lokal.
+     if(item.title)existing.title=item.title;
+     if(item.category)existing.category=item.category;
+    }else{
+     target.push(clean);
+    }
    });
    addUnique(data[n].files,sharedFiles);
    addUnique(data[n].youtube,sharedVideos);
