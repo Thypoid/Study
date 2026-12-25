@@ -1007,7 +1007,16 @@ header .verse p{
 }
 </style>
 
-</head>
+
+<style id="another-no-progress-checkbox">
+.subject-check-placeholder{
+  display:inline-block;
+  width:17px;
+  height:17px;
+  flex:0 0 17px;
+}
+</style>
+\n</head>
 <body>
 <div id="pageSparkles" aria-hidden="true"><span class="page-sparkle p1"></span> <span class="page-sparkle p2"></span> <span class="page-sparkle p3"></span> <span class="page-sparkle p4"></span> <span class="page-sparkle p5"></span> <span class="page-sparkle p6"></span> <span class="page-sparkle p7"></span> <span class="page-sparkle p8"></span> <span class="page-sparkle p9"></span> <span class="page-sparkle p10"></span> <span class="page-sparkle p11"></span> <span class="page-sparkle p12"></span> <span class="page-sparkle p13"></span> <span class="page-sparkle p14"></span> <span class="page-sparkle p15"></span> <span class="page-sparkle p16"></span> <span class="page-sparkle p17"></span> <span class="page-sparkle p18"></span> <span class="page-sparkle p19"></span> <span class="page-sparkle p20"></span> <span class="page-sparkle p21"></span> <span class="page-sparkle p22"></span> <span class="page-sparkle p23"></span> <span class="page-sparkle p24"></span> <span class="page-sparkle p25"></span> <span class="page-sparkle p26"></span> <span class="page-sparkle p27"></span> <span class="page-sparkle p28"></span></div>
 <header>
@@ -1103,11 +1112,11 @@ function validUrl(s){try{let u=new URL(s);return ["http:","https:"].includes(u.p
 function categoriesFor(n){return n==="Another"?["Video Radiologi","Video Anestesi"]:["Video Mediko","Video Medsense"]; }
 function syncCategoryOptions(){const n=$("subjectSelect").value||names[0],opts=categoriesFor(n),sel=$("ytCategory"),old=sel.value;sel.innerHTML=opts.map(x=>`<option value="${safe(x)}">${safe(x)}</option>`).join("");if(opts.includes(old))sel.value=old;}
 async function render(){
- const completed=names.filter(n=>data[n].done).length,pct=Math.round(completed/names.length*100);
- $("progressText").textContent=`${completed} dari ${names.length}`;$("progressPct").textContent=pct+"%";$("progressFill").style.width=pct+"%";
+ const progressNames=names.filter(n=>n!=="Another"),completed=progressNames.filter(n=>data[n].done).length,pct=Math.round(completed/Math.max(progressNames.length,1)*100);
+ $("progressText").textContent=`${completed} dari ${progressNames.length}`;$("progressPct").textContent=pct+"%";$("progressFill").style.width=pct+"%";
  const oldUrls=Object.values(fileUrls);oldUrls.forEach(u=>URL.revokeObjectURL(u));fileUrls={};
  for(const n of names){for(const f of data[n].files||[]){if(f.id){const blob=await readBlob(f.id);if(blob)fileUrls[f.id]=URL.createObjectURL(blob);}}}
- $("subjects").innerHTML=names.map(n=>{let d=data[n],open=active===n;return `<article class="subject"><div class="subject-head" data-open="${safe(n)}"><input type="checkbox" data-done="${safe(n)}" ${d.done?"checked":""} aria-label="Tandai selesai"><span class="subject-name">${safe(n)}</span><span class="count">${(d.youtube||[]).length} video · ${d.files.length} file</span><span>${open?"⌃":"›"}</span></div>${open?`<div class="resources">${categoriesFor(n).map(group=>{const items=(d.youtube||[]).filter(x=>(x.category||categoriesFor(n)[0])===group);return `<div class="section-title">▶ ${group.toUpperCase()}</div>${items.length?items.map(x=>`<div class="resource"><span class="tag">YT</span><a href="${safe(x.url)}" target="_blank" rel="noopener">${safe(x.title)}</a></div>`).join(""):'<div class="empty">Belum ada video.</div>'}`}).join("")}<div class="section-title">▣ FILE MATERI</div>${d.files.length?d.files.map(x=>`<div class="resource"><span class="tag">FILE</span><a href="${fileUrls[x.id]||x.url||'#'}" ${fileUrls[x.id]?'download="'+safe(x.title)+'"':'target="_blank" rel="noopener"'}>${safe(x.title)}</a></div>`).join(""):'<div class="empty">Belum ada file.</div>'}</div>`:""}</article>`}).join("");
+ $("subjects").innerHTML=names.map(n=>{let d=data[n],open=active===n;return `<article class="subject"><div class="subject-head" data-open="${safe(n)}">${n==="Another"?'<span class="subject-check-placeholder" aria-hidden="true"></span>':`<input type="checkbox" data-done="${safe(n)}" ${d.done?"checked":""} aria-label="Tandai selesai">`}<span class="subject-name">${safe(n)}</span><span class="count">${(d.youtube||[]).length} video · ${d.files.length} file</span><span>${open?"⌃":"›"}</span></div>${open?`<div class="resources">${categoriesFor(n).map(group=>{const items=(d.youtube||[]).filter(x=>(x.category||categoriesFor(n)[0])===group);return `<div class="section-title">▶ ${group.toUpperCase()}</div>${items.length?items.map(x=>`<div class="resource"><span class="tag">YT</span><a href="${safe(x.url)}" target="_blank" rel="noopener">${safe(x.title)}</a></div>`).join(""):'<div class="empty">Belum ada video.</div>'}`}).join("")}<div class="section-title">▣ FILE MATERI</div>${d.files.length?d.files.map(x=>`<div class="resource"><span class="tag">FILE</span><a href="${fileUrls[x.id]||x.url||'#'}" ${fileUrls[x.id]?'download="'+safe(x.title)+'"':'target="_blank" rel="noopener"'}>${safe(x.title)}</a></div>`).join(""):'<div class="empty">Belum ada file.</div>'}</div>`:""}</article>`}).join("");
  const previous=names.includes(active)?active:$("subjectSelect").value;
  $("subjectSelect").innerHTML=names.map(n=>`<option value="${safe(n)}">${safe(n)}</option>`).join("");
  if(names.includes(previous))$("subjectSelect").value=previous;
