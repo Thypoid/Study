@@ -1144,52 +1144,52 @@ header .hero-footer-meta span:last-child{
 </header>
 <main>
 <section class="panel">
- <div class="stats"><div><div class="stats-label">Learning Progress</div><div class="count" id="progressText">0 dari 11</div></div><div class="big" id="progressPct">0%</div></div>
+ <div class="stats"><div><div class="stats-label">Learning Progress</div><div class="count" id="progressText">0 of 11</div></div><div class="big" id="progressPct">0%</div></div>
  <div class="bar"><div class="fill" id="progressFill"></div></div>
 </section>
 <section class="panel">
- <div class="toolbar"><div class="stase-heading"><b>Clinical Rotations</b><small>Updated Mediko &amp; Medsense Study Materials <span class="stase-down-arrow" aria-hidden="true">↓</span></small></div><button class="primary" id="manageBtn">＋ Kelola</button></div>
+ <div class="toolbar"><div class="stase-heading"><b>Clinical Rotations</b><small>Updated Mediko &amp; Medsense Study Materials <span class="stase-down-arrow" aria-hidden="true">↓</span></small></div><button class="primary" id="manageBtn">＋ Manage</button></div>
  <div class="grid" id="subjects"></div>
 </section>
 <section class="panel hidden" id="editor">
- <div class="toolbar"><b>Pengaturan Stase</b><button class="ghost" id="closeEditor">Tutup</button></div>
+ <div class="toolbar"><b>Rotation Settings</b><button class="ghost" id="closeEditor">Close</button></div>
  <div class="manage-tools">
- <h3>1. Tambah dan hapus stase</h3>
- <label for="subjectSelect">Pilih stase</label><select id="subjectSelect"></select>
+ <h3>1. Add and Remove Rotations</h3>
+ <label for="subjectSelect">Select rotation</label><select id="subjectSelect"></select>
  <div class="formrow">
- <div><label for="renameSubject">Ubah nama stase</label><input id="renameSubject" type="text" placeholder="Nama stase"></div>
- <div><label for="newSubject">Tambah stase baru</label><div class="stase-tools"><input id="newSubject" type="text" placeholder="Nama stase baru"><button class="primary" id="addSubject">＋ Tambah</button></div></div>
+ <div><label for="renameSubject">Rename rotation</label><input id="renameSubject" type="text" placeholder="Rotation name"></div>
+ <div><label for="newSubject">Add a new rotation</label><div class="stase-tools"><input id="newSubject" type="text" placeholder="New rotation name"><button class="primary" id="addSubject">＋ Add</button></div></div>
  </div>
- <div class="manage-actions"><button id="saveSubjectName">Simpan nama</button><button id="moveUp">↑ Naik</button><button id="moveDown">↓ Turun</button><button class="danger" id="deleteSubject">Hapus stase</button></div>
- <small class="note">Perubahan daftar stase akan langsung tampil pada bagian Stase di atas.</small>
- </div>
- <div class="manage-tools">
- <h3>2. Masukkan judul dan link YouTube</h3>
- <label for="ytCategory">Kategori video</label>
- <select id="ytCategory"><option value="Video Mediko">Video Mediko</option><option value="Video Medsense">Video Medsense</option></select>
- <label for="ytTitle">Judul video</label><input id="ytTitle" type="text" placeholder="Contoh: Pulmo">
- <label for="ytUrl">Link YouTube</label><input id="ytUrl" type="url" placeholder="https://www.youtube.com/watch?v=...">
- <button class="primary" id="addYoutube" style="margin-top:10px">＋ Tambah video</button>
- <div class="count" style="margin-top:15px">Video untuk stase ini:</div><div id="youtubeManageList"></div>
+ <div class="manage-actions"><button id="saveSubjectName">Save name</button><button id="moveUp">↑ Move up</button><button id="moveDown">↓ Move down</button><button class="danger" id="deleteSubject">Remove rotation</button></div>
+ <small class="note">Changes to the rotation list will appear in the Clinical Rotations section above.</small>
  </div>
  <div class="manage-tools">
- <h3>3. Masukkan file</h3>
- <label for="fileUpload">Pilih file dari laptop (PDF, DOCX, PPTX, dan lainnya)</label>
+ <h3>2. Add a YouTube Video</h3>
+ <label for="ytCategory">Video category</label>
+ <select id="ytCategory"><option value="Video Mediko">Mediko Videos</option><option value="Video Medsense">Medsense Videos</option></select>
+ <label for="ytTitle">Video title</label><input id="ytTitle" type="text" placeholder="Contoh: Pulmo">
+ <label for="ytUrl">YouTube link</label><input id="ytUrl" type="url" placeholder="https://www.youtube.com/watch?v=...">
+ <button class="primary" id="addYoutube" style="margin-top:10px">＋ Add video</button>
+ <div class="count" style="margin-top:15px">Videos for this rotation:</div><div id="youtubeManageList"></div>
+ </div>
+ <div class="manage-tools">
+ <h3>3. Add Study Files</h3>
+ <label for="fileUpload">Choose files from your computer (PDF, DOCX, PPTX, etc.)</label>
  <input id="fileUpload" type="file" multiple style="display:block;width:100%;padding:12px;border:1px dashed #b9c9e3;border-radius:11px;background:#fff">
- <div class="count" style="margin-top:15px">File untuk stase ini:</div><div id="manageList"></div>
- <small class="note">File disimpan di browser pada perangkat ini. Untuk membukanya di perangkat atau browser lain, file perlu ditambahkan kembali.</small>
+ <div class="count" style="margin-top:15px">Files for this rotation:</div><div id="manageList"></div>
+ <small class="note">Files are stored in this browser on this device. To access them from another device or browser, add the files again.</small>
  </div>
 </section>
 </main>
 
 <div id="adminGate" class="hidden" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
  <div class="gate-card">
- <h2 id="gateTitle">Akses Admin</h2>
- <p>Masukkan password untuk membuka pengaturan Study Tracker.</p>
+ <h2 id="gateTitle">Admin Access</h2>
+ <p>Enter your password to open the study settings.</p>
  <form id="adminGateForm">
- <input id="adminPassword" type="password" placeholder="Password admin" autocomplete="current-password" required>
+ <input id="adminPassword" type="password" placeholder="Admin password" autocomplete="current-password" required>
  <div class="gate-error" id="gateError" aria-live="polite"></div>
- <div class="gate-actions"><button type="button" class="ghost" id="cancelGate">Batal</button><button type="button" class="primary" id="loginAdminBtn">Masuk Kelola</button></div>
+ <div class="gate-actions"><button type="button" class="ghost" id="cancelGate">Cancel</button><button type="button" class="primary" id="loginAdminBtn">Open Settings</button></div>
  </form>
  </div>
 </div>
@@ -1198,7 +1198,7 @@ header .hero-footer-meta span:last-child{
 const ADMIN_PASSWORD="andihaikal";
 const DEFAULT_NAMES=["Interna","Anak","Bedah","Obgyn","Neurologi","Jiwa","Mata","THT","Kulit","Forensik","IKM","Another"];
 const KEY="ukmppd_tracker_v1", ORDER_KEY="ukmppd_tracker_order_v1";
-function readStoredJSON(key,fallback){try{const raw=localStorage.getItem(key);return raw===null?fallback:JSON.parse(raw);}catch(err){console.warn("Data lokal tidak terbaca:",key,err);return fallback;}}
+function readStoredJSON(key,fallback){try{const raw=localStorage.getItem(key);return raw===null?fallback:JSON.parse(raw);}catch(err){console.warn("Local data could not be read:",key,err);return fallback;}}
 let data=readStoredJSON(KEY,{});
 let names=readStoredJSON(ORDER_KEY,null)||DEFAULT_NAMES.slice();
 names=names.filter(n=>n!=="Radiologi");
@@ -1218,23 +1218,25 @@ function save(){localStorage.setItem(KEY,JSON.stringify(data));localStorage.setI
 function safe(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function validUrl(s){try{let u=new URL(s);return ["http:","https:"].includes(u.protocol)}catch{return false}}
 function categoriesFor(n){return n==="Another"?["Video Radiologi","Video Anestesi"]:["Video Mediko","Video Medsense"]; }
-function syncCategoryOptions(){const n=$("subjectSelect").value||names[0],opts=categoriesFor(n),sel=$("ytCategory"),old=sel.value;sel.innerHTML=opts.map(x=>`<option value="${safe(x)}">${safe(x)}</option>`).join("");if(opts.includes(old))sel.value=old;}
+function rotationLabel(n){return ({"Interna":"Internal","Anak":"Pediatrics","Bedah":"Surgery","Obgyn":"Obgyn","Neurologi":"Neurology","Jiwa":"Psychiatry","Mata":"Ophthalmology","THT":"THT","Kulit":"Dermatovenereology","Forensik":"Forensic","IKM":"Public Health","Another":"Others"})[n]||n;}
+function categoryLabel(x){return ({"Video Mediko":"MEDIKO VIDEOS","Video Medsense":"MEDSENSE VIDEOS","Video Radiologi":"RADIOLOGY VIDEOS","Video Anestesi":"ANESTHESIA VIDEOS"})[x]||x;}
+function syncCategoryOptions(){const n=$("subjectSelect").value||names[0],opts=categoriesFor(n),sel=$("ytCategory"),old=sel.value;sel.innerHTML=opts.map(x=>`<option value="${safe(x)}">${safe(categoryLabel(x))}</option>`).join("");if(opts.includes(old))sel.value=old;}
 async function render(){
  const progressNames=names.filter(n=>n!=="Another"),completed=progressNames.filter(n=>data[n].done).length,pct=Math.round(completed/Math.max(progressNames.length,1)*100);
- $("progressText").textContent=`${completed} dari ${progressNames.length}`;$("progressPct").textContent=pct+"%";$("progressFill").style.width=pct+"%";
+ $("progressText").textContent=`${completed} of ${progressNames.length}`;$("progressPct").textContent=pct+"%";$("progressFill").style.width=pct+"%";
  const oldUrls=Object.values(fileUrls);oldUrls.forEach(u=>URL.revokeObjectURL(u));fileUrls={};
  for(const n of names){for(const f of data[n].files||[]){if(f.id){const blob=await readBlob(f.id);if(blob)fileUrls[f.id]=URL.createObjectURL(blob);}}}
- $("subjects").innerHTML=names.map(n=>{let d=data[n],open=active===n;return `<article class="subject"><div class="subject-head" data-open="${safe(n)}">${n==="Another"?'<span class="subject-check-placeholder" aria-hidden="true"></span>':`<input type="checkbox" data-done="${safe(n)}" ${d.done?"checked":""} aria-label="Tandai selesai">`}<span class="subject-name">${safe(n)}</span><span class="count">${(d.youtube||[]).length} video · ${d.files.length} file</span><span>${open?"⌃":"›"}</span></div>${open?`<div class="resources">${categoriesFor(n).map(group=>{const items=(d.youtube||[]).filter(x=>(x.category||categoriesFor(n)[0])===group);return `<div class="section-title">▶ ${group.toUpperCase()}</div>${items.length?items.map(x=>`<div class="resource"><span class="tag">YT</span><a href="${safe(x.url)}" target="_blank" rel="noopener">${safe(x.title)}</a></div>`).join(""):'<div class="empty">Belum ada video.</div>'}`}).join("")}<div class="section-title">▣ FILE MATERI</div>${d.files.length?d.files.map(x=>`<div class="resource"><span class="tag">FILE</span><a href="${fileUrls[x.id]||x.url||'#'}" ${fileUrls[x.id]?'download="'+safe(x.title)+'"':'target="_blank" rel="noopener"'}>${safe(x.title)}</a></div>`).join(""):'<div class="empty">Belum ada file.</div>'}</div>`:""}</article>`}).join("");
+ $("subjects").innerHTML=names.map(n=>{let d=data[n],open=active===n;return `<article class="subject"><div class="subject-head" data-open="${safe(n)}">${n==="Another"?'<span class="subject-check-placeholder" aria-hidden="true"></span>':`<input type="checkbox" data-done="${safe(n)}" ${d.done?"checked":""} aria-label="Mark as complete">`}<span class="subject-name">${safe(rotationLabel(n))}</span><span class="count">${(d.youtube||[]).length} videos · ${d.files.length} files</span><span>${open?"⌃":"›"}</span></div>${open?`<div class="resources">${categoriesFor(n).map(group=>{const items=(d.youtube||[]).filter(x=>(x.category||categoriesFor(n)[0])===group);return `<div class="section-title">▶ ${categoryLabel(group)}</div>${items.length?items.map(x=>`<div class="resource"><span class="tag">YT</span><a href="${safe(x.url)}" target="_blank" rel="noopener">${safe(x.title)}</a></div>`).join(""):'<div class="empty">No videos available.</div>'}`}).join("")}<div class="section-title">▣ STUDY MATERIALS</div>${d.files.length?d.files.map(x=>`<div class="resource"><span class="tag">FILE</span><a href="${fileUrls[x.id]||x.url||'#'}" ${fileUrls[x.id]?'download="'+safe(x.title)+'"':'target="_blank" rel="noopener"'}>${safe(x.title)}</a></div>`).join(""):'<div class="empty">No files available.</div>'}</div>`:""}</article>`}).join("");
  const previous=names.includes(active)?active:$("subjectSelect").value;
- $("subjectSelect").innerHTML=names.map(n=>`<option value="${safe(n)}">${safe(n)}</option>`).join("");
+ $("subjectSelect").innerHTML=names.map(n=>`<option value="${safe(n)}">${safe(rotationLabel(n))}</option>`).join("");
  if(names.includes(previous))$("subjectSelect").value=previous;
  renderManage();
 }
 function renderManage(){
  let n=$("subjectSelect").value||names[0],d=data[n];
  $("renameSubject").value=n;
- $("manageList").innerHTML=(d.files||[]).map((x,i)=>`<div class="entry"><div class="entry-top"><div>▣ <b>${safe(x.title)}</b> <span class="count">(File)</span></div><button class="danger" data-remove="${i}">Hapus</button></div><div class="entry-edit"><input type="text" data-edit-title="${i}" value="${safe(x.title)}" aria-label="Nama file"><button data-save-entry="${i}">Simpan nama</button></div></div>`).join("")||'<div class="empty">Belum ada file.</div>';
- $("youtubeManageList").innerHTML=(d.youtube||[]).map((x,i)=>`<div class="entry"><div class="entry-top"><div>▶ <b>${safe(x.title)}</b><div class="count">${safe(x.url)}</div></div><button class="danger" data-remove-yt="${i}">Hapus</button></div><div class="entry-edit"><select data-edit-yt-category="${i}" aria-label="Kategori video">${categoriesFor(n).map(c=>`<option value="${safe(c)}" ${(x.category||categoriesFor(n)[0])===c?"selected":""}>${safe(c)}</option>`).join("")}</select><input type="text" data-edit-yt-title="${i}" value="${safe(x.title)}" aria-label="Judul video"><input type="url" data-edit-yt-url="${i}" value="${safe(x.url)}" aria-label="Link YouTube"><button data-save-yt="${i}">Simpan</button></div></div>`).join("")||'<div class="empty">Belum ada video.</div>';
+ $("manageList").innerHTML=(d.files||[]).map((x,i)=>`<div class="entry"><div class="entry-top"><div>▣ <b>${safe(x.title)}</b> <span class="count">(File)</span></div><button class="danger" data-remove="${i}">Remove</button></div><div class="entry-edit"><input type="text" data-edit-title="${i}" value="${safe(x.title)}" aria-label="File name"><button data-save-entry="${i}">Save name</button></div></div>`).join("")||'<div class="empty">No files available.</div>';
+ $("youtubeManageList").innerHTML=(d.youtube||[]).map((x,i)=>`<div class="entry"><div class="entry-top"><div>▶ <b>${safe(x.title)}</b><div class="count">${safe(x.url)}</div></div><button class="danger" data-remove-yt="${i}">Remove</button></div><div class="entry-edit"><select data-edit-yt-category="${i}" aria-label="Kategori video">${categoriesFor(n).map(c=>`<option value="${safe(c)}" ${(x.category||categoriesFor(n)[0])===c?"selected":""}>${safe(c)}</option>`).join("")}</select><input type="text" data-edit-yt-title="${i}" value="${safe(x.title)}" aria-label="Judul video"><input type="url" data-edit-yt-url="${i}" value="${safe(x.url)}" aria-label="YouTube link"><button data-save-yt="${i}">Save</button></div></div>`).join("")||'<div class="empty">No videos available.</div>';
  syncCategoryOptions();
 }
 // Accordion tunggal: hanya satu stase boleh terbuka pada satu waktu.
@@ -1291,23 +1293,23 @@ $("adminGate").addEventListener("click",e=>{if(e.target.id==="adminGate")closeAd
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeAdminGate();});
 $("closeEditor").onclick=()=>$("editor").classList.add("hidden");
 $("subjectSelect").onchange=()=>{active=$("subjectSelect").value;renderManage();render();syncCategoryOptions();};
-$("saveSubjectName").onclick=()=>{let old=$("subjectSelect").value,nn=$("renameSubject").value.trim();if(!nn){alert("Nama stase tidak boleh kosong.");return;}if(nn!==old&&names.includes(nn)){alert("Nama stase tersebut sudah ada.");return;}let idx=names.indexOf(old);names[idx]=nn;data[nn]=data[old];delete data[old];if(active===old)active=nn;save();$("subjectSelect").value=nn;renderManage();};
-$("addSubject").onclick=()=>{let n=$("newSubject").value.trim();if(!n){alert("Masukkan nama stase.");return;}if(names.includes(n)){alert("Stase sudah ada.");return;}names.push(n);data[n]={done:false,files:[],youtube:[]};$("newSubject").value="";save();$("subjectSelect").value=n;renderManage();};
-$("deleteSubject").onclick=()=>{let n=$("subjectSelect").value;if(names.length<=1){alert("Minimal harus ada satu stase.");return;}if(!confirm(`Hapus stase ${n} beserta video, file, dan statusnya?`))return;names=names.filter(x=>x!==n);delete data[n];if(active===n)active="";save();};
+$("saveSubjectName").onclick=()=>{let old=$("subjectSelect").value,nn=$("renameSubject").value.trim();if(!nn){alert("Rotation name cannot be empty.");return;}if(nn!==old&&names.includes(nn)){alert("That rotation name already exists.");return;}let idx=names.indexOf(old);names[idx]=nn;data[nn]=data[old];delete data[old];if(active===old)active=nn;save();$("subjectSelect").value=nn;renderManage();};
+$("addSubject").onclick=()=>{let n=$("newSubject").value.trim();if(!n){alert("Enter a rotation name.");return;}if(names.includes(n)){alert("That rotation already exists.");return;}names.push(n);data[n]={done:false,files:[],youtube:[]};$("newSubject").value="";save();$("subjectSelect").value=n;renderManage();};
+$("deleteSubject").onclick=()=>{let n=$("subjectSelect").value;if(names.length<=1){alert("At least one rotation is required.");return;}if(!confirm(`Remove rotation ${n} along with its videos, files, and completion status?`))return;names=names.filter(x=>x!==n);delete data[n];if(active===n)active="";save();};
 $("moveUp").onclick=()=>moveSubject(-1);$("moveDown").onclick=()=>moveSubject(1);
 function moveSubject(dir){let n=$("subjectSelect").value,i=names.indexOf(n),j=i+dir;if(j<0||j>=names.length)return;[names[i],names[j]]=[names[j],names[i]];save();$("subjectSelect").value=n;renderManage();}
-$("addYoutube").onclick=()=>{const n=$("subjectSelect").value,title=$("ytTitle").value.trim(),url=$("ytUrl").value.trim();if(!title||!url){alert("Isi judul dan link YouTube.");return;}if(!validUrl(url)||!/(youtube\.com|youtu\.be)$/i.test(new URL(url).hostname.replace(/^www\./,""))){alert("Masukkan link YouTube yang valid.");return;}data[n].youtube.push({title,url,category:$("ytCategory").value});$("ytTitle").value="";$("ytUrl").value="";save();};
+$("addYoutube").onclick=()=>{const n=$("subjectSelect").value,title=$("ytTitle").value.trim(),url=$("ytUrl").value.trim();if(!title||!url){alert("Enter a video title and YouTube link.");return;}if(!validUrl(url)||!/(youtube\.com|youtu\.be)$/i.test(new URL(url).hostname.replace(/^www\./,""))){alert("Enter a valid YouTube link.");return;}data[n].youtube.push({title,url,category:$("ytCategory").value});$("ytTitle").value="";$("ytUrl").value="";save();};
 $("fileUpload").onchange=async()=>{const n=$("subjectSelect").value,files=[...$("fileUpload").files];if(!files.length)return;for(const file of files){const id="f_"+Date.now()+"_"+Math.random().toString(36).slice(2);await storeBlob(id,file);data[n].files.push({id,title:file.name});}$("fileUpload").value="";save();};
 $("editor").addEventListener("click",async e=>{
  let b=e.target.closest("[data-remove]");if(b){const i=Number(b.dataset.remove),item=data[$("subjectSelect").value].files[i];if(item.id)await removeBlob(item.id);data[$("subjectSelect").value].files.splice(i,1);save();return;}
  b=e.target.closest("[data-save-entry]");if(b){const i=Number(b.dataset.saveEntry),title=$("manageList").querySelector(`[data-edit-title="${i}"]`).value.trim();if(!title){alert("Nama file tidak boleh kosong.");return;}data[$("subjectSelect").value].files[i].title=title;save();return;}
  b=e.target.closest("[data-remove-yt]");if(b){data[$("subjectSelect").value].youtube.splice(Number(b.dataset.removeYt),1);save();return;}
- b=e.target.closest("[data-save-yt]");if(b){const i=Number(b.dataset.saveYt),row=b.closest(".entry"),title=row.querySelector(`[data-edit-yt-title="${i}"]`).value.trim(),url=row.querySelector(`[data-edit-yt-url="${i}"]`).value.trim();if(!title||!validUrl(url)||!/(youtube\.com|youtu\.be)$/i.test(new URL(url).hostname.replace(/^www\./,""))){alert("Periksa kembali judul dan link YouTube.");return;}data[$("subjectSelect").value].youtube[i]={title,url,category:row.querySelector(`[data-edit-yt-category="${i}"]`).value};save();}
+ b=e.target.closest("[data-save-yt]");if(b){const i=Number(b.dataset.saveYt),row=b.closest(".entry"),title=row.querySelector(`[data-edit-yt-title="${i}"]`).value.trim(),url=row.querySelector(`[data-edit-yt-url="${i}"]`).value.trim();if(!title||!validUrl(url)||!/(youtube\.com|youtu\.be)$/i.test(new URL(url).hostname.replace(/^www\./,""))){alert("Please check the video title and YouTube link.");return;}data[$("subjectSelect").value].youtube[i]={title,url,category:row.querySelector(`[data-edit-yt-category="${i}"]`).value};save();}
 });
 async function loadSharedResources(){
  try{
   const response=await fetch("./materials.json?ts="+Date.now(),{cache:"no-store"});
-  if(!response.ok)throw new Error("materials.json tidak ditemukan (HTTP "+response.status+")");
+  if(!response.ok)throw new Error("materials.json was not found (HTTP "+response.status+")");
   const shared=await response.json();
   for(const n of Object.keys(shared||{})){
    if(!names.includes(n))continue;
