@@ -502,7 +502,7 @@ main .panel,main .subject,main .resources{
 
 
 <style id="hero-align-with-progress">
-/* Align the left edge of the hero text with the Progres Belajar content */
+/* Align the left edge of the hero text with the Learning Progress content */
 .hero-inner{
   width:100% !important;
   max-width:928px !important;
@@ -1088,6 +1088,45 @@ header .hero-footer-meta span:last-child{
 }
 </style>
 
+
+<style id="stase-subtitle-style">
+.stase-heading{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0}
+.stase-heading b{display:block}
+.stase-heading small{
+  display:block;
+  margin:0;
+  color:#927b64;
+  font-size:11px;
+  font-weight:500;
+  line-height:1.4;
+  letter-spacing:.15px;
+}
+@media(max-width:560px){
+  .stase-heading small{font-size:10px}
+}
+</style>
+
+
+<style id="stase-down-arrow-style">
+.stase-down-arrow{
+  display:inline-block;
+  margin-left:3px;
+  color:#a77945;
+  font-size:13px;
+  font-weight:700;
+  line-height:1;
+  vertical-align:-1px;
+  animation:staseArrowNudge 1.8s ease-in-out infinite;
+}
+@keyframes staseArrowNudge{
+  0%,100%{transform:translateY(0);opacity:.7}
+  50%{transform:translateY(3px);opacity:1}
+}
+@media(prefers-reduced-motion:reduce){
+  .stase-down-arrow{animation:none}
+}
+</style>
+
 </head>
 <body>
 <div id="pageSparkles" aria-hidden="true"><span class="page-sparkle p1"></span> <span class="page-sparkle p2"></span> <span class="page-sparkle p3"></span> <span class="page-sparkle p4"></span> <span class="page-sparkle p5"></span> <span class="page-sparkle p6"></span> <span class="page-sparkle p7"></span> <span class="page-sparkle p8"></span> <span class="page-sparkle p9"></span> <span class="page-sparkle p10"></span> <span class="page-sparkle p11"></span> <span class="page-sparkle p12"></span> <span class="page-sparkle p13"></span> <span class="page-sparkle p14"></span> <span class="page-sparkle p15"></span> <span class="page-sparkle p16"></span> <span class="page-sparkle p17"></span> <span class="page-sparkle p18"></span> <span class="page-sparkle p19"></span> <span class="page-sparkle p20"></span> <span class="page-sparkle p21"></span> <span class="page-sparkle p22"></span> <span class="page-sparkle p23"></span> <span class="page-sparkle p24"></span> <span class="page-sparkle p25"></span> <span class="page-sparkle p26"></span> <span class="page-sparkle p27"></span> <span class="page-sparkle p28"></span></div>
@@ -1105,11 +1144,11 @@ header .hero-footer-meta span:last-child{
 </header>
 <main>
 <section class="panel">
- <div class="stats"><div><div class="stats-label">Progres Belajar</div><div class="count" id="progressText">0 dari 11</div></div><div class="big" id="progressPct">0%</div></div>
+ <div class="stats"><div><div class="stats-label">Learning Progress</div><div class="count" id="progressText">0 dari 11</div></div><div class="big" id="progressPct">0%</div></div>
  <div class="bar"><div class="fill" id="progressFill"></div></div>
 </section>
 <section class="panel">
- <div class="toolbar"><div><b>Stase</b></div><button class="primary" id="manageBtn">＋ Kelola</button></div>
+ <div class="toolbar"><div class="stase-heading"><b>Clinical Rotations</b><small>Updated Mediko &amp; Medsense Study Materials <span class="stase-down-arrow" aria-hidden="true">↓</span></small></div><button class="primary" id="manageBtn">＋ Kelola</button></div>
  <div class="grid" id="subjects"></div>
 </section>
 <section class="panel hidden" id="editor">
