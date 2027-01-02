@@ -1,8 +1,11 @@
 <!doctype html>
-<html lang="id">
+<html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Track</title>
+<title>AJ Studying – Clinical Rotation Tracker</title>
+<meta name="description" content="A personal learning tracker for clinical rotations, study materials, and progress.">
+<meta name="theme-color" content="#21180f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%233c2818%22/%3E%3Ctext x=%2232%22 y=%2244%22 font-size=%2238%22 text-anchor=%22middle%22 fill=%22%23fff8ef%22 font-family=%22Georgia%22%3EA%3C/text%3E%3C/svg%3E">
 <style>
 :root{--navy:#3c2818;--blue:#9a5b24;--blue2:#c17a35;--sky:#f6e7d3;--ink:#302319;--muted:#806c5a;--line:#e6d5c2;--paper:#fff8ef;--bg:#21180f;--green:#47785a}
 *{box-sizing:border-box}
@@ -1127,6 +1130,17 @@ header .hero-footer-meta span:last-child{
 }
 </style>
 
+
+<style id="accessibility-and-layout-polish">
+.subject-head{width:100%;min-width:0;text-align:left;font:inherit;color:inherit;border:0;background:transparent}
+.subject-head:focus-visible{outline:2px solid #a97849;outline-offset:-3px;border-radius:10px}
+.subject-head{gap:7px;padding:13px 12px}
+.subject-name{min-width:0;flex:1 1 auto;font-size:13px;letter-spacing:-.3px;line-height:1.2;white-space:nowrap;overflow-wrap:normal}
+.subject-head .count{flex:0 0 auto;white-space:nowrap;font-size:9px}
+.subject-head>span:last-child{flex:0 0 auto;font-size:17px}
+@media(max-width:560px){.subject-head{gap:6px;padding:12px 10px}.subject-head .count{font-size:8px}}
+</style>
+
 </head>
 <body>
 <div id="pageSparkles" aria-hidden="true"><span class="page-sparkle p1"></span> <span class="page-sparkle p2"></span> <span class="page-sparkle p3"></span> <span class="page-sparkle p4"></span> <span class="page-sparkle p5"></span> <span class="page-sparkle p6"></span> <span class="page-sparkle p7"></span> <span class="page-sparkle p8"></span> <span class="page-sparkle p9"></span> <span class="page-sparkle p10"></span> <span class="page-sparkle p11"></span> <span class="page-sparkle p12"></span> <span class="page-sparkle p13"></span> <span class="page-sparkle p14"></span> <span class="page-sparkle p15"></span> <span class="page-sparkle p16"></span> <span class="page-sparkle p17"></span> <span class="page-sparkle p18"></span> <span class="page-sparkle p19"></span> <span class="page-sparkle p20"></span> <span class="page-sparkle p21"></span> <span class="page-sparkle p22"></span> <span class="page-sparkle p23"></span> <span class="page-sparkle p24"></span> <span class="page-sparkle p25"></span> <span class="page-sparkle p26"></span> <span class="page-sparkle p27"></span> <span class="page-sparkle p28"></span></div>
@@ -1167,7 +1181,7 @@ header .hero-footer-meta span:last-child{
  <h3>2. Add a YouTube Video</h3>
  <label for="ytCategory">Video category</label>
  <select id="ytCategory"><option value="Video Mediko">Mediko Videos</option><option value="Video Medsense">Medsense Videos</option></select>
- <label for="ytTitle">Video title</label><input id="ytTitle" type="text" placeholder="Contoh: Pulmo">
+ <label for="ytTitle">Video title</label><input id="ytTitle" type="text" placeholder="e.g. Pulmonology">
  <label for="ytUrl">YouTube link</label><input id="ytUrl" type="url" placeholder="https://www.youtube.com/watch?v=...">
  <button class="primary" id="addYoutube" style="margin-top:10px">＋ Add video</button>
  <div class="count" style="margin-top:15px">Videos for this rotation:</div><div id="youtubeManageList"></div>
@@ -1226,7 +1240,7 @@ async function render(){
  $("progressText").textContent=`${completed} of ${progressNames.length}`;$("progressPct").textContent=pct+"%";$("progressFill").style.width=pct+"%";
  const oldUrls=Object.values(fileUrls);oldUrls.forEach(u=>URL.revokeObjectURL(u));fileUrls={};
  for(const n of names){for(const f of data[n].files||[]){if(f.id){const blob=await readBlob(f.id);if(blob)fileUrls[f.id]=URL.createObjectURL(blob);}}}
- $("subjects").innerHTML=names.map(n=>{let d=data[n],open=active===n;return `<article class="subject"><div class="subject-head" data-open="${safe(n)}">${n==="Another"?'<span class="subject-check-placeholder" aria-hidden="true"></span>':`<input type="checkbox" data-done="${safe(n)}" ${d.done?"checked":""} aria-label="Mark as complete">`}<span class="subject-name">${safe(rotationLabel(n))}</span><span class="count">${(d.youtube||[]).length} videos · ${d.files.length} files</span><span>${open?"⌃":"›"}</span></div>${open?`<div class="resources">${categoriesFor(n).map(group=>{const items=(d.youtube||[]).filter(x=>(x.category||categoriesFor(n)[0])===group);return `<div class="section-title">▶ ${categoryLabel(group)}</div>${items.length?items.map(x=>`<div class="resource"><span class="tag">YT</span><a href="${safe(x.url)}" target="_blank" rel="noopener">${safe(x.title)}</a></div>`).join(""):'<div class="empty">No videos available.</div>'}`}).join("")}<div class="section-title">▣ STUDY MATERIALS</div>${d.files.length?d.files.map(x=>`<div class="resource"><span class="tag">FILE</span><a href="${fileUrls[x.id]||x.url||'#'}" ${fileUrls[x.id]?'download="'+safe(x.title)+'"':'target="_blank" rel="noopener"'}>${safe(x.title)}</a></div>`).join(""):'<div class="empty">No files available.</div>'}</div>`:""}</article>`}).join("");
+ $("subjects").innerHTML=names.map(n=>{let d=data[n],open=active===n;return `<article class="subject"><div class="subject-head" data-open="${safe(n)}" role="button" tabindex="0" aria-expanded="${open}" aria-label="${safe(rotationLabel(n))} rotation">${n==="Another"?'<span class="subject-check-placeholder" aria-hidden="true"></span>':`<input type="checkbox" data-done="${safe(n)}" ${d.done?"checked":""} aria-label="Mark as complete">`}<span class="subject-name">${safe(rotationLabel(n))}</span><span class="count">${(d.youtube||[]).length} videos · ${d.files.length} files</span><span>${open?"⌃":"›"}</span></div>${open?`<div class="resources">${categoriesFor(n).map(group=>{const items=(d.youtube||[]).filter(x=>(x.category||categoriesFor(n)[0])===group);return `<div class="section-title">▶ ${categoryLabel(group)}</div>${items.length?items.map(x=>`<div class="resource"><span class="tag">YT</span><a href="${safe(x.url)}" target="_blank" rel="noopener">${safe(x.title)}</a></div>`).join(""):'<div class="empty">No videos available.</div>'}`}).join("")}<div class="section-title">▣ STUDY MATERIALS</div>${d.files.length?d.files.map(x=>`<div class="resource"><span class="tag">FILE</span><a href="${fileUrls[x.id]||x.url||'#'}" ${fileUrls[x.id]?'download="'+safe(x.title)+'"':'target="_blank" rel="noopener"'}>${safe(x.title)}</a></div>`).join(""):'<div class="empty">No files available.</div>'}</div>`:""}</article>`}).join("");
  const previous=names.includes(active)?active:$("subjectSelect").value;
  $("subjectSelect").innerHTML=names.map(n=>`<option value="${safe(n)}">${safe(rotationLabel(n))}</option>`).join("");
  if(names.includes(previous))$("subjectSelect").value=previous;
@@ -1236,10 +1250,10 @@ function renderManage(){
  let n=$("subjectSelect").value||names[0],d=data[n];
  $("renameSubject").value=n;
  $("manageList").innerHTML=(d.files||[]).map((x,i)=>`<div class="entry"><div class="entry-top"><div>▣ <b>${safe(x.title)}</b> <span class="count">(File)</span></div><button class="danger" data-remove="${i}">Remove</button></div><div class="entry-edit"><input type="text" data-edit-title="${i}" value="${safe(x.title)}" aria-label="File name"><button data-save-entry="${i}">Save name</button></div></div>`).join("")||'<div class="empty">No files available.</div>';
- $("youtubeManageList").innerHTML=(d.youtube||[]).map((x,i)=>`<div class="entry"><div class="entry-top"><div>▶ <b>${safe(x.title)}</b><div class="count">${safe(x.url)}</div></div><button class="danger" data-remove-yt="${i}">Remove</button></div><div class="entry-edit"><select data-edit-yt-category="${i}" aria-label="Kategori video">${categoriesFor(n).map(c=>`<option value="${safe(c)}" ${(x.category||categoriesFor(n)[0])===c?"selected":""}>${safe(c)}</option>`).join("")}</select><input type="text" data-edit-yt-title="${i}" value="${safe(x.title)}" aria-label="Judul video"><input type="url" data-edit-yt-url="${i}" value="${safe(x.url)}" aria-label="YouTube link"><button data-save-yt="${i}">Save</button></div></div>`).join("")||'<div class="empty">No videos available.</div>';
+ $("youtubeManageList").innerHTML=(d.youtube||[]).map((x,i)=>`<div class="entry"><div class="entry-top"><div>▶ <b>${safe(x.title)}</b><div class="count">${safe(x.url)}</div></div><button class="danger" data-remove-yt="${i}">Remove</button></div><div class="entry-edit"><select data-edit-yt-category="${i}" aria-label="Video category">${categoriesFor(n).map(c=>`<option value="${safe(c)}" ${(x.category||categoriesFor(n)[0])===c?"selected":""}>${safe(c)}</option>`).join("")}</select><input type="text" data-edit-yt-title="${i}" value="${safe(x.title)}" aria-label="Video title"><input type="url" data-edit-yt-url="${i}" value="${safe(x.url)}" aria-label="YouTube link"><button data-save-yt="${i}">Save</button></div></div>`).join("")||'<div class="empty">No videos available.</div>';
  syncCategoryOptions();
 }
-// Accordion tunggal: hanya satu stase boleh terbuka pada satu waktu.
+// Only one rotation can be expanded at a time.
 $("subjects").addEventListener("click",e=>{
  const checkbox=e.target.closest("[data-done]");
  if(checkbox){
@@ -1250,6 +1264,15 @@ $("subjects").addEventListener("click",e=>{
  }
  const head=e.target.closest("[data-open]");
  if(!head || !$("subjects").contains(head)) return;
+ const chosen=head.dataset.open;
+ active=(active===chosen)?"":chosen;
+ if(active) $("subjectSelect").value=active;
+ render();
+});
+$("subjects").addEventListener("keydown",e=>{
+ const head=e.target.closest("[data-open]");
+ if(!head || e.target!==head || !["Enter"," "].includes(e.key)) return;
+ e.preventDefault();
  const chosen=head.dataset.open;
  active=(active===chosen)?"":chosen;
  if(active) $("subjectSelect").value=active;
@@ -1271,7 +1294,7 @@ $("manageBtn").onclick=()=>{
 function attemptAdminLogin(e){
  if(e){e.preventDefault();e.stopPropagation();}
  const entered=$("adminPassword").value.trim();
- if(entered!==ADMIN_PASSWORD){$("gateError").textContent="Password salah. Silakan coba lagi.";$("adminPassword").focus();$("adminPassword").select();return false;}
+ if(entered!==ADMIN_PASSWORD){$("gateError").textContent="Incorrect password. Please try again.";$("adminPassword").focus();$("adminPassword").select();return false;}
  try{
   if(active && names.includes(active)) $("subjectSelect").value=active;
   renderManage();
@@ -1281,7 +1304,7 @@ function attemptAdminLogin(e){
   return true;
  }catch(err){
   console.error("Gagal membuka pengaturan:",err);
-  $("gateError").textContent="Pengaturan gagal dibuka. Muat ulang halaman lalu coba lagi.";
+  $("gateError").textContent="Unable to open settings. Refresh the page and try again.";
   return false;
  }
 }
@@ -1302,7 +1325,7 @@ $("addYoutube").onclick=()=>{const n=$("subjectSelect").value,title=$("ytTitle")
 $("fileUpload").onchange=async()=>{const n=$("subjectSelect").value,files=[...$("fileUpload").files];if(!files.length)return;for(const file of files){const id="f_"+Date.now()+"_"+Math.random().toString(36).slice(2);await storeBlob(id,file);data[n].files.push({id,title:file.name});}$("fileUpload").value="";save();};
 $("editor").addEventListener("click",async e=>{
  let b=e.target.closest("[data-remove]");if(b){const i=Number(b.dataset.remove),item=data[$("subjectSelect").value].files[i];if(item.id)await removeBlob(item.id);data[$("subjectSelect").value].files.splice(i,1);save();return;}
- b=e.target.closest("[data-save-entry]");if(b){const i=Number(b.dataset.saveEntry),title=$("manageList").querySelector(`[data-edit-title="${i}"]`).value.trim();if(!title){alert("Nama file tidak boleh kosong.");return;}data[$("subjectSelect").value].files[i].title=title;save();return;}
+ b=e.target.closest("[data-save-entry]");if(b){const i=Number(b.dataset.saveEntry),title=$("manageList").querySelector(`[data-edit-title="${i}"]`).value.trim();if(!title){alert("File name cannot be empty.");return;}data[$("subjectSelect").value].files[i].title=title;save();return;}
  b=e.target.closest("[data-remove-yt]");if(b){data[$("subjectSelect").value].youtube.splice(Number(b.dataset.removeYt),1);save();return;}
  b=e.target.closest("[data-save-yt]");if(b){const i=Number(b.dataset.saveYt),row=b.closest(".entry"),title=row.querySelector(`[data-edit-yt-title="${i}"]`).value.trim(),url=row.querySelector(`[data-edit-yt-url="${i}"]`).value.trim();if(!title||!validUrl(url)||!/(youtube\.com|youtu\.be)$/i.test(new URL(url).hostname.replace(/^www\./,""))){alert("Please check the video title and YouTube link.");return;}data[$("subjectSelect").value].youtube[i]={title,url,category:row.querySelector(`[data-edit-yt-category="${i}"]`).value};save();}
 });
@@ -1328,7 +1351,7 @@ async function loadSharedResources(){
    data[n].files||=[];
    data[n].youtube||=[];
    // Materi dari materials.json menjadi urutan utama dan metadata bersama.
-   // Entri lokal yang tidak ada di JSON tetap dipertahankan setelah daftar bersama.
+   // Keep local entries that are not present in the shared JSON.
    const mergeSharedFirst=(localItems,sharedItems,isVideo=false)=>{
     const sharedClean=(sharedItems||[]).filter(item=>item&&item.url).map(item=>({
      ...item,
@@ -1338,15 +1361,15 @@ async function loadSharedResources(){
     }));
     const sharedUrls=new Set(sharedClean.map(item=>item.url));
     const localOnly=(localItems||[]).filter(item=>item&&item.url&&!sharedUrls.has(item.url));
-    // Untuk video, jika JSON menyediakan daftar, tampilkan hanya daftar JSON
-    // agar video lokal lama tidak menambah duplikat atau mengacaukan urutan.
+    // If the JSON provides videos, show only those shared entries
+    // to avoid duplicates or unexpected ordering.
     if(isVideo && sharedClean.length) return sharedClean;
     return [...sharedClean,...localOnly];
    };
    data[n].files=mergeSharedFirst(data[n].files,sharedFiles,false);
    data[n].youtube=mergeSharedFirst(data[n].youtube,sharedVideos,true);
   }
- }catch(err){console.warn("Materi bersama belum dimuat:",err);}
+ }catch(err){console.warn("Shared materials could not be loaded:",err);}
 }
 loadSharedResources().finally(()=>render());
 </script>
@@ -1375,7 +1398,7 @@ loadSharedResources().finally(()=>render());
   </div>
   
   <h2 id="semangatTitle">Small progress is still progress.</h2>
-  <button type="button" id="closeSemangatPopup">Mulai</button>
+  <button type="button" id="closeSemangatPopup">Start</button>
  </div>
 </div>
 <script>
@@ -1383,13 +1406,14 @@ loadSharedResources().finally(()=>render());
  const popup=document.getElementById("semangatPopup");
  const closeButton=document.getElementById("closeSemangatPopup");
  if(!popup||!closeButton)return;
- closeButton.addEventListener("click",()=>popup.classList.add("hidden"));
- popup.addEventListener("click",(event)=>{
-  if(event.target===popup)popup.classList.add("hidden");
- });
- document.addEventListener("keydown",(event)=>{
-  if(event.key==="Escape")popup.classList.add("hidden");
- });
+ const dailyKey="aj_studying_welcome_dismissed_on";
+ const now=new Date();
+ const today=[now.getFullYear(),String(now.getMonth()+1).padStart(2,"0"),String(now.getDate()).padStart(2,"0")].join("-");
+ if(localStorage.getItem(dailyKey)===today){popup.classList.add("hidden");return;}
+ const dismiss=()=>{localStorage.setItem(dailyKey,today);popup.classList.add("hidden");};
+ closeButton.addEventListener("click",dismiss);
+ popup.addEventListener("click",event=>{if(event.target===popup)dismiss();});
+ document.addEventListener("keydown",event=>{if(event.key==="Escape"&&!popup.classList.contains("hidden"))dismiss();});
 })();
 </script>
 
